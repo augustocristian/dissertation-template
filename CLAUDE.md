@@ -285,3 +285,42 @@ right after `\documentclass`.
   file only because both were requested together.
 - Demoed in `ch01` §1.1 (one `\TODO`, one `\augusto`, one `\student` at the
   same point — their three margin symbols overlap there; not a bug).
+
+## Charts and diagrams: color palettes (fishualize)
+
+**IRON RULE — no exceptions, no "just this once":** every graphic you create
+(Gantt, story map, bar/line/pie chart, diagram, TikZ/pgfplots figure,
+matplotlib/R plot…) takes its colors from the
+[fishualize](https://github.com/nschiett/fishualize) palettes — never
+ad-hoc, theme or library-default colors. If a figure doesn't fit any palette
+below, pick another fishualize palette; do not make up colors.
+
+- One palette = one fish species, 5 hex colors. The full list (175 species)
+  is `data/fishcolors.csv` in that repo (`option,hex`); `fish_palettes()` in R
+  lists the names. Look hex codes up there, never invent or "approximate" them.
+- **Default palette** (use unless the user names another):
+  `Hypsypops_rubicundus`.
+- Pick by purpose; all hex values below are copied verbatim from
+  `fishcolors.csv`:
+
+| Palette (species) | Colors, in order | Use for |
+|---|---|---|
+| `Hypsypops_rubicundus` (default) | `#0c59fe` `#15e0fa` `#fec700` `#fb7200` `#fc0f00` | General purpose: Gantt, story maps, bar charts |
+| `Trimma_lantana` | `#4ab2b8` `#edba36` `#f6871f` `#ed1c24` `#791214` | Closest to the template's teal; good with the page header |
+| `Scarus_quoyi` | `#D53288` `#DC8045` `#21B14B` `#008AC2` `#3F459B` | Most distinguishable categories (5 unrelated series, story-map epics) |
+| `Lepomis_megalotis` | `#56c0bf` `#8ee5b0` `#f6d25c` `#d5752d` `#5e1a0a` | Teal-to-warm progression (project phases, risk levels low→high) |
+| `Prionace_glauca` | `#003c74` `#024F70` `#06A2BC` `#00D0F3` `#A0F5F7` | Sequential single-hue blue/teal (heatmaps, stacked magnitude) |
+| `Coryphaena_hippurus` | `#003c74` `#4a88f8` `#02b6a3` `#9dce03` `#f1e700` | Cool-to-yellow categories; line charts |
+| `Etheostoma_spectabile` | `#cc3d24` `#f3c558` `#6dae90` `#30b4cc` `#004f7a` | Warm/cool contrast (planned vs. actual, pros vs. cons) |
+| `Zebrasoma_velifer` | `#283f99` `#cfc9c8` `#f1eb58` `#aa812d` `#442316` | Sober look; neutral grey as "done/inactive" |
+
+  Add each new palette here, verbatim from the CSV, when you start using it.
+- One palette per figure, ideally one for the whole thesis so figures look
+  consistent. Categories take the palette's colors in order; for more than 5
+  categories, interpolate along the palette (like `fish(n, option=…)`) instead
+  of mixing in colors from elsewhere.
+- In LaTeX, define the colors once (`\definecolor{fish1}{HTML}{0C59FE}` …)
+  and reuse them, so changing palette is a one-place edit.
+- Keep text/label contrast readable (pale colors like `#15e0fa`, `#cfc9c8`,
+  `#A0F5F7` need dark text), and don't rely on color alone to tell series
+  apart (add labels, hatching or markers) so the figure survives B/W printing.
