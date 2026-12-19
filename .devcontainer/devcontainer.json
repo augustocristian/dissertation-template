@@ -6,7 +6,7 @@
   "image": "texlive/texlive:latest-full@sha256:4817e449593b3a0ae547200910a337721633926d5dbcd3116ec718e3be1f988d",
   "customizations": {
     "vscode": {
-      "extensions": ["James-Yu.latex-workshop", "anthropic.claude-code"],
+      "extensions": ["James-Yu.latex-workshop", "anthropic.claude-code", "eamodio.gitlens"],
       "settings": {
         "latex-workshop.latex.tools": [
           {
