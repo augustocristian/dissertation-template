@@ -31,7 +31,16 @@ history**. For design questions this file doesn't answer, rely on the
 
 ## Build
 
-Run from the repo root:
+Two ways, both documented in `README.md`:
+
+1. **Dev Container (default)**: `.devcontainer/devcontainer.json` uses the
+   same `texlive/texlive:latest-full` image as CI and bundles the LaTeX
+   Workshop recipe (xelatex → biber → xelatex ×2) in its VSCode settings.
+   Keep the image in sync with the workflow's `container.image`.
+2. **Local install (opt-in)**: no `.vscode/settings.json` is committed; the
+   README tells the user to create it (recipe snippet) if they can't use Docker.
+
+Commands, run from the repo root:
 
 ```bash
 xelatex main.tex
@@ -103,6 +112,7 @@ and make the PDF available. No lint job, no log artifacts.
 | `snippets/Average.java` | Example code file included via `\lstinputlisting`. |
 | `bibliography.bib` | 5 example references, all cited (biber lists only cited entries). |
 | `img/logos/` | Vector PDF logos: `logouniovi.pdf` (round seal, page header), `logouniovi-header.pdf` (despite the name: the FULL shield + wordmark, used on the cover), `logoepigijon.pdf` (header right by default), `logoeii.pdf` (used by `\schoolpreset{eii}`/`\degreepreset{software}` — exact name, no hyphen), `company_logo_placeholder.png` (replace for internship theses). |
+| `.devcontainer/` | `devcontainer.json`: default build environment (see Build). |
 | `.github/` | `workflows/build-thesis.yml`, `scripts/pdf-name.sh`, `dependabot.yml`. |
 | `.gitignore` | Ignores LaTeX build artifacts and every `*.pdf` except under `img/`. |
 

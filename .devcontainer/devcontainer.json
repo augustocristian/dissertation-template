@@ -1,0 +1,38 @@
+{
+  // Same image as CI (.github/workflows/build-thesis.yml): XeLaTeX, biber,
+  // every LaTeX package and Carlito already installed.
+  "name": "TFG LaTeX (XeLaTeX + biber)",
+  "image": "texlive/texlive:latest-full",
+  "customizations": {
+    "vscode": {
+      "extensions": ["James-Yu.latex-workshop"],
+      "settings": {
+        "latex-workshop.latex.tools": [
+          {
+            "name": "xelatex",
+            "command": "xelatex",
+            "args": ["-synctex=1", "-interaction=nonstopmode", "-file-line-error", "%DOC%"]
+          },
+          {
+            "name": "biber",
+            "command": "biber",
+            "args": ["%DOCFILE%"]
+          }
+        ],
+        "latex-workshop.latex.recipes": [
+          {
+            "name": "xelatex ➜ biber ➜ xelatex ➜ xelatex",
+            "tools": ["xelatex", "biber", "xelatex", "xelatex"]
+          }
+        ],
+        "latex-workshop.latex.recipe.default": "first",
+        "latex-workshop.latex.autoBuild.run": "never",
+        "latex-workshop.latex.clean.fileExtensions": [
+          "*.aux", "*.bbl", "*.bcf", "*.blg", "*.fdb_latexmk", "*.fls",
+          "*.lof", "*.log", "*.lol", "*.lot", "*.out", "*.run.xml",
+          "*.synctex.gz", "*.toc"
+        ]
+      }
+    }
+  }
+}
