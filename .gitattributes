@@ -1,0 +1,6 @@
+# Files executed or parsed on Linux (CI, Dev Container) must keep LF endings,
+# whatever core.autocrlf the contributor has: bash fails on "pipefail\r".
+*.sh           text eol=lf
+Makefile       text eol=lf
+*.yml          text eol=lf
+.devcontainer/*.json text eol=lf

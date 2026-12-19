@@ -23,7 +23,8 @@ branch="${BRANCH:-$(git rev-parse --abbrev-ref HEAD)}"
 commit="${COMMIT:-$(git rev-parse HEAD)}"
 
 # Drop TeX comments (an unescaped % to end of line).
-active=$(sed -E 's/(^|[^\\])%.*/\1/' "$main_tex")
+# tr: main.tex may have CRLF endings (Windows checkout).
+active=$(tr -d '\r' < "$main_tex" | sed -E 's/(^|[^\\])%.*/\1/')
 
 # Last match of "\cmd{value}" -> value
 arg() { printf '%s\n' "$active" | sed -nE "s/.*\\\\$1\\{([^}]*)\\}.*/\\1/p" | tail -n 1; }
