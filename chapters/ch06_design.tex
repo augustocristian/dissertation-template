@@ -16,12 +16,8 @@
     \bilingual{Sustituye este recuadro por tu diagrama de
     arquitectura}{Replace this box with your architecture diagram}\\
     (\texttt{\textbackslash{}includegraphics\{\ldots\}})}}
-  % See ch03's note: \bilingual must not be used directly inside \caption.
-  \ifthesisenglish %chktex 1
-    \caption{Example component diagram}
-  \else
-    \caption{Ejemplo de diagrama de componentes}
-  \fi%
+  % \bicaption (uniovitfg.cls) picks the caption language; never \bilingual inside \caption.
+  \bicaption{Ejemplo de diagrama de componentes}{Example component diagram}
   \label{fig:ch06-architecture-example}
 \end{figure}
 
@@ -36,11 +32,11 @@
 \bilingual{%
   Describe aquí el diseño detallado de los módulos/componentes
   principales, aplicando patrones de diseño habituales cuando proceda,
-  como los recogidos en~\cite{fowler2002}.
+  como los recogidos en~\cite{fowler2002patterns}.
 }{%
   Describe here the detailed design of the main modules/components,
   applying common design patterns where appropriate, such as those
-  described in~\cite{fowler2002}.
+  described in~\cite{fowler2002patterns}.
 }
 
 \section{\bilingual{Diseño de pruebas}{Test Design}}

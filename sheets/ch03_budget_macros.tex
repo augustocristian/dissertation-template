@@ -12,6 +12,8 @@
 %%   \budgetlabour{id}{role}{hours}{rate}      = a row with unit "h"
 %%   \budgettotal{label}             "TOTAL <label>" row (running total of N)
 %%   \budgetpkgval{N}                total of package N (for the summary)
+%%   \budgetrateoh/\budgetrateprofit/\budgetratevat   the three summary rates (fractions);
+%%   \budgetpct{rate} prints one as e.g. 12\,\%; \budgetpkgname{N} = bilingual package title
 %% Quantities/prices are plain numbers with a decimal point (18.00, not 18,00);
 %% they are printed with the language's separators.
 %% ============================================================================
@@ -22,6 +24,20 @@
      \pgfkeys{/pgf/number format/.cd,fixed,fixed zerofill,precision=2,assume math mode,use comma,1000 sep={.}}%
    \fi
    \pgfmathprintnumber{#1}}\,\texteuro}
+% Summary rates, defined once: used for the computations AND the row labels
+% of the initial and final summaries (a rate of 0 simply yields a 0.00 row).
+\newcommand{\budgetrateoh}{0.12}      % overheads (gastos generales), on the PEM
+\newcommand{\budgetrateprofit}{0.06}  % industrial profit (beneficio industrial), on the PEM
+\newcommand{\budgetratevat}{0.21}     % VAT (IVA), on the subtotal
+% Rate as a rounded integer percentage: 0.12 -> 12\,\%
+\newcommand{\budgetpct}[1]{\fpeval{round(100*(#1),0)}\,\%}
+% Bilingual package title used by the summary rows
+\newcommand{\budgetpkgname}[1]{%
+  \ifcase#1\or
+    \bilingual{Paquete 1: Recursos humanos}{Package 1: Human resources}\or
+    \bilingual{Paquete 2: Hardware}{Package 2: Hardware}\or
+    \bilingual{Paquete 3: Software}{Package 3: Software}\or
+    \bilingual{Paquete 4: Otros gastos}{Package 4: Other costs}\fi}
 \newcommand{\budgetreset}[1]{\gdef\budgetpkgid{#1}\gdef\budgetchaptotal{0}%
   \expandafter\gdef\csname budgetpkg#1\endcsname{0}}
 \newcommand{\budgetpkgval}[1]{\csname budgetpkg#1\endcsname}
@@ -44,7 +60,7 @@
   \xdef\budgetchaptotal{\fpeval{round(\budgetchaptotal+(#4)*(#5),2)}}%
   \expandafter\xdef\csname budgetpkg\budgetpkgid\endcsname{\budgetchaptotal}%
   #1 & #2 & #3 & #4 & \budgetmoney{#5} & \budgetmoney{\fpeval{round((#4)*(#5),2)}} \\}
-\newcommand{\budgetlabour}[4]{\budgetrow{#1}{#2}{\bilingual{h}{h}}{#3}{#4}}
+\newcommand{\budgetlabour}[4]{\budgetrow{#1}{#2}{h}{#3}{#4}}
 \newcommand{\budgettotal}[1]{%
   \midrule
   \rowcolor{uoTeal!12}\multicolumn{5}{@{}l}{\textbf{TOTAL #1}} &

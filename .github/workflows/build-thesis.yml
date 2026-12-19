@@ -33,34 +33,20 @@ jobs:
         uses: devcontainers/ci@513af61f4de4f75d37e4438f184ba4358f0fc1ca # v0.3.1900000450
         with:
           push: never
-          # Mirrors the "known-good full rebuild" sequence documented in CLAUDE.md.
+          # `make rebuild` = clean + xelatex/biber/xelatex x2 + check (fails on
+          # LaTeX errors and undefined references); see the Makefile.
           runCmd: |
-            set -e
-            rm -f main.aux main.bcf main.bbl main.blg main.log main.toc main.lof main.lot main.lol main.out main.run.xml main.synctex.gz
-            xelatex -interaction=nonstopmode -halt-on-error main.tex
-            biber main
-            xelatex -interaction=nonstopmode -halt-on-error main.tex
-            xelatex -interaction=nonstopmode -halt-on-error main.tex
-
-      - name: Check main.log for errors and unresolved references
-        run: |
-          if grep -n '^! ' main.log; then
-            echo "::error::main.log contains LaTeX errors (see above)."
-            exit 1
-          fi
-          if grep -qE "LaTeX Warning: (Reference|Citation) .* undefined" main.log; then
-            echo "::error::Undefined references/citations remain after 3 compile passes:"
-            grep -E "LaTeX Warning: (Reference|Citation) .* undefined" main.log
-            exit 1
-          fi
+            make rebuild
+            # The container runs as root: make the files usable by later host steps.
+            chmod -R a+rwX .
 
       - name: Name the PDF
         id: name
         # {year}-{school}-{TFG|TFM}-{SurnameName}-{branch}-{commitid}.pdf
         # Year/school/type/author come from main.tex (see the script header).
         env:
-          BRANCH: ${{ github.head_ref || github.ref_name }}
-          COMMIT: ${{ github.event.pull_request.head.sha || github.sha }}
+          BRANCH: ${{ github.ref_name }}
+          COMMIT: ${{ github.sha }}
         run: |
           name=$(bash .github/scripts/pdf-name.sh main.tex)
           cp main.pdf "$name"

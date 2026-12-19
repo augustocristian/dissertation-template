@@ -13,11 +13,10 @@
 %% final submission compile.
 %% ============================================================================
 \NeedsTeXFormat{LaTeX2e}
-\ProvidesPackage{extracommands}[2026/08/10 v1.1 Draft-review helper commands]
+\ProvidesPackage{extracommands}[2026/12/19 v1.2 Draft-review helper commands]
 
-\RequirePackage{tikz}
+\RequirePackage{tikz}  % also loads xcolor (needed by \textcolor below)
 \RequirePackage{pifont}
-\RequirePackage{xcolor}
 \RequirePackage{marginnote}
 \RequirePackage{etoolbox}
 
@@ -42,18 +41,17 @@
 % to nothing -- a hidden TODO/comment doesn't even reserve a footnote
 % number, so toggling the switch can't shift footnote numbering around.
 % #1=color #2=marker symbol #3=label #4=text
-\newcommand{\todomarker}[4]{%
-  \ifbool{showtodos}{%
-    \marginnote{\textcolor{#1}{#2}}%
-    \footnote{\textcolor{#1}{\itshape\scriptsize\textbf{\sffamily\underline{#3}:~}#4}}%
+% #1=boolean name (showtodos/showcomments) #2=color #3=symbol #4=label #5=text
+\newcommand{\draftmarker}[5]{%
+  \ifbool{#1}{%
+    \marginnote{\textcolor{#2}{#3}}%
+    \footnote{\textcolor{#2}{\itshape\scriptsize\textbf{\sffamily\underline{#4}:~}#5}}%
   }{}%
 }
-\newcommand{\notemarker}[4]{%
-  \ifbool{showcomments}{%
-    \marginnote{\textcolor{#1}{#2}}%
-    \footnote{\textcolor{#1}{\itshape\scriptsize\textbf{\sffamily\underline{#3}:~}#4}}%
-  }{}%
-}
+% Public entry points (#1=color #2=symbol #3=label #4=text): TODOs vs.
+% named-reviewer comments, each gated by its own switch.
+\newcommand{\todomarker}[4]{\draftmarker{showtodos}{#1}{#2}{#3}{#4}}
+\newcommand{\notemarker}[4]{\draftmarker{showcomments}{#1}{#2}{#3}{#4}}
 
 % Generic pending-work marker: \TODO{still need to write the results section}
 \newcommand{\TODO}[1]{\todomarker{blue}{\ding{46}}{TODO}{#1}}

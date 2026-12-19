@@ -15,10 +15,10 @@
 \budgetsetfinal{3}{\budgetpkgval{3}+25}     % one more month of hosting (25 EUR)
 \budgetsetfinal{4}{\budgetpkgval{4}+2*12}   % two more trips (12 EUR each)
 \edef\budgetpemF{\fpeval{round(\budgetfinval{1}+\budgetfinval{2}+\budgetfinval{3}+\budgetfinval{4},2)}}
-\edef\budgetggF{\fpeval{round(0.12*\budgetpemF,2)}}
-\edef\budgetbiF{\fpeval{round(0.06*\budgetpemF,2)}}
+\edef\budgetggF{\fpeval{round(\budgetrateoh*\budgetpemF,2)}}
+\edef\budgetbiF{\fpeval{round(\budgetrateprofit*\budgetpemF,2)}}
 \edef\budgetsubF{\fpeval{round(\budgetpemF+\budgetggF+\budgetbiF,2)}}
-\edef\budgetivaF{\fpeval{round(0.21*\budgetsubF,2)}}
+\edef\budgetivaF{\fpeval{round(\budgetratevat*\budgetsubF,2)}}
 \edef\budgetgrandF{\fpeval{round(\budgetsubF+\budgetivaF,2)}}
 \edef\budgetdevabs{\fpeval{round(\budgetgrandF-\budgetgrand,2)}}
 \edef\budgetdevpct{\fpeval{round(100*(\budgetgrandF-\budgetgrand)/\budgetgrand,1)}}
@@ -35,14 +35,16 @@
   \fi
   \ifnum\fpeval{(#1)<0}=1 \textminus\pgfmathprintnumber{\fpeval{abs(#1)}}%
   \else\ifnum\fpeval{(#1)>0}=1 +\pgfmathprintnumber{#1}\else\pgfmathprintnumber{0}\fi\fi\,\%}}
+% deviation in % of final vs. initial (0 when the initial value is 0)
+\newcommand{\budgetdivpct}[2]{\fpeval{(#1)==0 ? 0 : round(100*((#2)-(#1))/(#1),1)}}
 % label, initial, final -> deviation in EUR and in %
 \newcommand{\budgetcmp}[3]{%
   #1 & \budgetmoney{#2} & \budgetmoney{#3} &
-  \budgetsigned{\fpeval{#3-(#2)}} & \budgetpercent{\fpeval{round(100*(#3-(#2))/(#2),1)}} \\}
+  \budgetsigned{\fpeval{#3-(#2)}} & \budgetpercent{\budgetdivpct{#2}{#3}} \\}
 \newcommand{\budgetcmpsum}[3]{%
   \rowcolor{uoTeal!12}\textbf{#1} & \textbf{\budgetmoney{#2}} & \textbf{\budgetmoney{#3}} &
   \textbf{\budgetsigned{\fpeval{#3-(#2)}}} &
-  \textbf{\budgetpercent{\fpeval{round(100*(#3-(#2))/(#2),1)}}} \\}
+  \textbf{\budgetpercent{\budgetdivpct{#2}{#3}}} \\}
 
 % ---- Narrative: where the budget deviated -----------------------------------
 \bilingual{%
@@ -84,11 +86,7 @@
 % ---- Table: initial vs. final summary ---------------------------------------
 \begin{table}[htbp]
   \centering\small\setlength{\tabcolsep}{4pt}
-  \ifthesisenglish %chktex 1
-    \caption{Final budget: summary and deviation from the initial budget}
-  \else
-    \caption{Presupuesto final: resumen y desviación respecto al inicial}
-  \fi%
+  \bicaption{Presupuesto final: resumen y desviación respecto al inicial}{Final budget: summary and deviation from the initial budget}
   \label{tab:ch03-budget-final}
   \begin{tabularx}{\textwidth}{@{}Xrrrr@{}}
     \toprule
@@ -99,16 +97,16 @@
     {\color{white}\bfseries\bilingual{Desviación}{Deviation}} &
     {\color{white}\bfseries\%} \\
     \midrule
-    \budgetcmp{\bilingual{Paquete 1: Recursos humanos}{Package 1: Human resources}}{\budgetpkgval{1}}{\budgetfinval{1}}
-    \budgetcmp{\bilingual{Paquete 2: Hardware}{Package 2: Hardware}}{\budgetpkgval{2}}{\budgetfinval{2}}
-    \budgetcmp{\bilingual{Paquete 3: Software}{Package 3: Software}}{\budgetpkgval{3}}{\budgetfinval{3}}
-    \budgetcmp{\bilingual{Paquete 4: Otros gastos}{Package 4: Other costs}}{\budgetpkgval{4}}{\budgetfinval{4}}
+    \budgetcmp{\budgetpkgname{1}}{\budgetpkgval{1}}{\budgetfinval{1}}
+    \budgetcmp{\budgetpkgname{2}}{\budgetpkgval{2}}{\budgetfinval{2}}
+    \budgetcmp{\budgetpkgname{3}}{\budgetpkgval{3}}{\budgetfinval{3}}
+    \budgetcmp{\budgetpkgname{4}}{\budgetpkgval{4}}{\budgetfinval{4}}
     \midrule
     \budgetcmpsum{\bilingual{Total paquetes (PEM)}{Total packages (PEM)}}{\budgetpem}{\budgetpemF}
-    \budgetcmp{\bilingual{Gastos generales (12\,\% PEM)}{Overheads (12\,\% PEM)}}{\budgetgg}{\budgetggF}
-    \budgetcmp{\bilingual{Beneficio industrial (6\,\% PEM)}{Industrial profit (6\,\% PEM)}}{\budgetbi}{\budgetbiF}
+    \budgetcmp{\bilingual{Gastos generales (\budgetpct{\budgetrateoh} PEM)}{Overheads (\budgetpct{\budgetrateoh} PEM)}}{\budgetgg}{\budgetggF}
+    \budgetcmp{\bilingual{Beneficio industrial (\budgetpct{\budgetrateprofit} PEM)}{Industrial profit (\budgetpct{\budgetrateprofit} PEM)}}{\budgetbi}{\budgetbiF}
     \budgetcmpsum{Total}{\budgetsub}{\budgetsubF}
-    \budgetcmp{\bilingual{IVA (21\,\%)}{VAT (21\,\%)}}{\budgetiva}{\budgetivaF}
+    \budgetcmp{\bilingual{IVA (\budgetpct{\budgetratevat})}{VAT (\budgetpct{\budgetratevat})}}{\budgetiva}{\budgetivaF}
     \midrule
     \rowcolor{uoTeal!25}\textbf{\bilingual{Total presupuesto}{Total budget}} &
     \textbf{\budgetmoney{\budgetgrand}} & \textbf{\budgetmoney{\budgetgrandF}} &

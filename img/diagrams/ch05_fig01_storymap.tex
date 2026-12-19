@@ -3,8 +3,10 @@
 % and Projects used properly the stories (and this map) can be dumped from there.
 % EXAMPLE DATA -- edit the epics and the \storycard calls
 % (\storycard{sprint}{column}{US id}{title}).
-% Needs ch03_gantt_palette (fishualize colours: sprintN, sprintN-text), which
-% chapter 2 inputs earlier. Included from chapters/ch05_system_requirements.tex.
+% Loads ch03_gantt_palette itself (fishualize colours: sprintN, sprintN-text,
+% epic; sprint list \sprintids), so it does not depend on chapter 3 having been
+% input first. Included from chapters/ch05_system_requirements.tex.
+\input{img/diagrams/ch03_gantt_palette}
 % Geometry: 4 columns of 3.3 cm + a 1.7 cm sprint label column = text width.
 \def\storycard#1#2#3#4{%
   \node[fill=sprint#1, text=sprint#1-text, rounded corners=3pt,
@@ -17,12 +19,12 @@
                      2/{\bilingual{Gestión de datos}{Data management}},
                      3/{\bilingual{Informes}{Reports}},
                      4/{\bilingual{Documentación}{Documentation}}} {
-    \node[fill=fish5, text=white, rounded corners=3pt, minimum width=3.15cm,
+    \node[fill=epic, text=epic-text, rounded corners=3pt, minimum width=3.15cm,
           minimum height=0.8cm, font=\footnotesize\bfseries]
       at (1.7+\c*3.3-1.65,0) {\e};
   }
   % Row labels: the sprints
-  \foreach \s in {1,2,3} {
+  \foreach \s in \sprintids {
     \node[fill=sprint\s, text=sprint\s-text, rounded corners=3pt, minimum width=1.5cm,
           minimum height=1.6cm, font=\footnotesize\bfseries] at (0.75,-\s*2) {Sprint \s};
     \draw[gray!30] (1.6,-\s*2-1) -- (14.9,-\s*2-1);

@@ -31,27 +31,22 @@
 \bilingual{%
   Estructura de descomposición del trabajo (WBS) y planificación temporal
   inicial, siguiendo las prácticas habituales de gestión de proyectos
-  software~\cite{sommerville2016}.
+  software~\cite{sommerville2016software}.
 }{%
   Work breakdown structure (WBS) and initial time planning, following
-  standard software project management practices~\cite{sommerville2016}.
+  standard software project management practices~\cite{sommerville2016software}.
 }
 
 \begin{table}[htbp]
   \centering
-  % NOTE: \bilingual is NOT used directly inside \caption -- hyperref
-  % chokes on raw \if-conditionals stored in \newlabel for figure/table
-  % captions, corrupting the .aux file on the next compilation pass. Pick
-  % the whole caption text with a plain \ifthesisenglish instead.
-  \ifthesisenglish %chktex 1
-    \caption{Initial planning: Sprints}
-  \else
-    \caption{Planificación inicial: Sprints}
-  \fi%
+  % NOTE: never use \bilingual inside \caption (it corrupts the .aux on the
+  % second pass); \bicaption{ES}{EN} (defined in uniovitfg.cls) picks the
+  % whole caption instead.
+  \bicaption{Planificación inicial: Sprints}{Initial planning: Sprints}
   \label{tab:ch03-initial-planning}
   \begin{tabular}{@{}lll@{}}
     \toprule
-    \tableheaderfont \bilingual{Sprint}{Sprint} & \bilingual{Duración}{Duration} & \bilingual{Objetivo principal}{Main goal} \\ %chktex 1
+    \tableheaderfont Sprint & \bilingual{Duración}{Duration} & \bilingual{Objetivo principal}{Main goal} \\ %chktex 1
     \midrule
     Sprint 1 & \bilingual{2 semanas}{2 weeks} & \bilingual{Análisis de requisitos}{Requirements analysis} \\
     Sprint 2 & \bilingual{2 semanas}{2 weeks} & \bilingual{Diseño de la arquitectura}{Architecture design} \\
@@ -66,23 +61,22 @@
 \begin{figure}[htbp]
   \centering
   \input{img/diagrams/ch03_fig01_gantt_overview}
-  % Plain \ifthesisenglish around the whole \caption (see the table above).
-  \ifthesisenglish %chktex 1
-    \caption{Gantt chart of the initial planning: kick-off on 11 January 2027 and three sprints (7 weeks)}
-  \else
-    \caption{Diagrama de Gantt de la planificación inicial: reunión inicial el 11 de enero de 2027 y tres sprints (7 semanas)}
-  \fi%
+  \bicaption{Diagrama de Gantt de la planificación inicial: reunión inicial el 11 de enero de 2027 y tres sprints (7 semanas)}{Gantt chart of the initial planning: kick-off on 11 January 2027 and three sprints (7 weeks)}
   \label{fig:ch03-gantt-overview}
 \end{figure}
 
 \bilingual{%
   La Figura~\ref{fig:ch03-gantt-overview} muestra la vista general; las
   Figuras~\ref{fig:ch03-gantt-sprint1} a~\ref{fig:ch03-gantt-sprint3} detallan, día a
-  día, las fases de cada sprint (datos de ejemplo inventados).
+  día, las fases de cada sprint
+  % TEMPLATE NOTE: delete this sentence in your thesis
+  (datos de ejemplo inventados).
 }{%
   Figure~\ref{fig:ch03-gantt-overview} gives the general view; Figures~\ref{fig:ch03-gantt-sprint1}
   to~\ref{fig:ch03-gantt-sprint3} break each sprint down into its phases, day by
-  day (made-up example data).
+  day
+  % TEMPLATE NOTE: delete this sentence in your thesis
+  (made-up example data).
 }
 
 % The day-by-day chart macro, shared by every img/diagrams/ch03_figNN_gantt_sprintN.tex
@@ -91,33 +85,21 @@
 \begin{figure}[htbp]
   \centering
   \input{img/diagrams/ch03_fig02_gantt_sprint1}
-  \ifthesisenglish %chktex 1
-    \caption{Detailed planning of Sprint 1: requirements analysis (30\,h)}
-  \else
-    \caption{Planificación detallada del Sprint 1: análisis de requisitos (30\,h)}
-  \fi%
+  \bicaption{Planificación detallada del Sprint 1: análisis de requisitos (30\,h)}{Detailed planning of Sprint 1: requirements analysis (30\,h)}
   \label{fig:ch03-gantt-sprint1}
 \end{figure}
 
 \begin{figure}[htbp]
   \centering
   \input{img/diagrams/ch03_fig03_gantt_sprint2}
-  \ifthesisenglish %chktex 1
-    \caption{Detailed planning of Sprint 2: architecture design (35\,h)}
-  \else
-    \caption{Planificación detallada del Sprint 2: diseño de la arquitectura (35\,h)}
-  \fi%
+  \bicaption{Planificación detallada del Sprint 2: diseño de la arquitectura (35\,h)}{Detailed planning of Sprint 2: architecture design (35\,h)}
   \label{fig:ch03-gantt-sprint2}
 \end{figure}
 
 \begin{figure}[htbp]
   \centering
   \input{img/diagrams/ch03_fig04_gantt_sprint3}
-  \ifthesisenglish %chktex 1
-    \caption{Detailed planning of Sprint 3: core implementation (40\,h)}
-  \else
-    \caption{Planificación detallada del Sprint 3: implementación del núcleo (40\,h)}
-  \fi%
+  \bicaption{Planificación detallada del Sprint 3: implementación del núcleo (40\,h)}{Detailed planning of Sprint 3: core implementation (40\,h)}
   \label{fig:ch03-gantt-sprint3}
 \end{figure}
 
@@ -125,12 +107,14 @@
 
 \bilingual{%
   Identificación y análisis inicial de riesgos del proyecto. Cada riesgo
-  se documenta en su propia ficha, como en el ejemplo siguiente (ver
-  \texttt{sheets/ch03\_risk\_sheet\_example.tex}):
+  se documenta en su propia ficha, como en el ejemplo siguiente
+  % TEMPLATE NOTE: delete this sentence in your thesis
+  (ver \texttt{sheets/ch03\_risk\_sheet\_example.tex}):
 }{%
   Identification and initial analysis of project risks. Each risk is
-  documented in its own sheet, as in the example below (see
-  \texttt{sheets/ch03\_risk\_sheet\_example.tex}):
+  documented in its own sheet, as in the example below
+  % TEMPLATE NOTE: delete this sentence in your thesis
+  (see \texttt{sheets/ch03\_risk\_sheet\_example.tex}):
 }
 
 \input{sheets/ch03_risk_sheet_example}
@@ -140,17 +124,19 @@
 \bilingual{%
   Estimación inicial de costes (personal, hardware, software, otros),
   desglosada en cuatro paquetes (Tablas~\ref{tab:ch03-budget-pkg1} a~\ref{tab:ch03-budget-pkg4})
-  y resumida en la Tabla~\ref{tab:ch03-budget-total}. Cada paquete detalla sus
+  y resumida en la Tabla~\ref{tab:ch03-budget-initial-summary}. Cada paquete detalla sus
   partidas (unidad, cantidad, precio y total) y las horas de mano de obra por
-  rol; los totales se calculan automáticamente (ver
-  \texttt{sheets/ch03\_budget\_initial.tex}; datos de ejemplo inventados).
+  rol; los totales se calculan automáticamente
+  % TEMPLATE NOTE: delete this sentence in your thesis
+  (ver \texttt{sheets/ch03\_budget\_initial.tex}; datos de ejemplo inventados).
 }{%
   Initial cost estimate (staff, hardware, software, other), broken down into
   four packages (Tables~\ref{tab:ch03-budget-pkg1} to~\ref{tab:ch03-budget-pkg4}) and
-  summarised in Table~\ref{tab:ch03-budget-total}. Each package lists its items
+  summarised in Table~\ref{tab:ch03-budget-initial-summary}. Each package lists its items
   (unit, quantity, price and total) and the labour hours per role; totals are
-  computed automatically (see \texttt{sheets/ch03\_budget\_initial.tex}; made-up
-  example data).
+  computed automatically
+  % TEMPLATE NOTE: delete this sentence in your thesis
+  (see \texttt{sheets/ch03\_budget\_initial.tex}; made-up example data).
 }
 
 % Budget helpers (\budgetrow, \budgettotal, ...) and the example budget
@@ -172,35 +158,36 @@
 \bilingual{%
   Al cierre de cada sprint se compara el tiempo dedicado con el
   planificado. La Figura~\ref{fig:ch03-schedule-deviation} muestra, por sprint y
-  en total, la desviación en horas y en porcentaje (datos de ejemplo
-  inventados).
+  en total, la desviación en horas y en porcentaje
+  % TEMPLATE NOTE: delete this sentence in your thesis
+  (datos de ejemplo inventados).
 }{%
   At the close of each sprint the time spent is compared with the planned
   time. Figure~\ref{fig:ch03-schedule-deviation} shows, per sprint and in total,
-  the deviation in hours and in percent (made-up example data).
+  the deviation in hours and in percent
+  % TEMPLATE NOTE: delete this sentence in your thesis
+  (made-up example data).
 }
 
 \begin{figure}[htbp]
   \centering
   \input{img/diagrams/ch03_fig05_schedule_deviation}
-  \ifthesisenglish %chktex 1
-    \caption{Schedule deviation per sprint: planned vs.\ actual hours}
-  \else
-    \caption{Desviación temporal por sprint: horas planificadas frente a reales}
-  \fi%
+  \bicaption{Desviación temporal por sprint: horas planificadas frente a reales}{Schedule deviation per sprint: planned vs.\ actual hours}
   \label{fig:ch03-schedule-deviation}
 \end{figure}
 
 \bilingual{%
   Además, el \emph{burndown chart} de la Figura~\ref{fig:ch03-burndown} muestra
   el trabajo pendiente al final de cada semana: cuanto más cerca esté la línea
-  real de la ideal, mejor se está cumpliendo la planificación (datos de
-  ejemplo inventados).
+  real de la ideal, mejor se está cumpliendo la planificación
+  % TEMPLATE NOTE: delete this sentence in your thesis
+  (datos de ejemplo inventados).
 }{%
   In addition, the burndown chart in Figure~\ref{fig:ch03-burndown} shows the work
   remaining at the end of each week: the closer the actual line stays to the
-  ideal one, the better the project keeps up with the plan (made-up example
-  data).
+  ideal one, the better the project keeps up with the plan
+  % TEMPLATE NOTE: delete this sentence in your thesis
+  (made-up example data).
 }
 
 \begin{note}
@@ -229,11 +216,7 @@
 \begin{figure}[htbp]
   \centering
   \input{img/diagrams/ch03_fig06_burndown}
-  \ifthesisenglish %chktex 1
-    \caption{Project burndown chart: remaining work per week (hours)}
-  \else
-    \caption{Burndown chart del proyecto: trabajo pendiente por semana (horas)}
-  \fi%
+  \bicaption{Burndown chart del proyecto: trabajo pendiente por semana (horas)}{Project burndown chart: remaining work per week (hours)}
   \label{fig:ch03-burndown}
 \end{figure}
 

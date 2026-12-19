@@ -1,15 +1,8 @@
 % !TeX program = xelatex
 % !BIB program = biber
-%% ============================================================================
-%% Universidad de Oviedo BSc/MSc thesis (TFG/TFM) template
-%% Escuela Politécnica de Ingeniería de Gijón
-%%
-%% Compile with XeLaTeX (required for the Aptos / Aptos Display fonts):
-%%   xelatex main.tex
-%%   biber main
-%%   xelatex main.tex
-%%   xelatex main.tex
-%% ============================================================================
+%% Universidad de Oviedo BSc/MSc thesis (TFG/TFM) template.
+%% Compile with XeLaTeX + biber (the class needs fontspec; pdflatex fails):
+%% run `make`, or see README.md for the manual commands and Overleaf.
 \documentclass{uniovitfg}
 
 % Draft-review helpers (\step, \TODO, \augusto, \tutortwo, \student -- see
@@ -56,10 +49,8 @@
 %   \degreepreset{software} -- Grado en Ingeniería Informática del
 %                               Software (Escuela de Ingeniería
 %                               Informática)
-% Call \school{}/\schoollogo{}/\degree{}/\thesistype{}/\thesistypeabbrev{}
-% again afterward to override just one of them, e.g. for a degree not
-% listed above -- or \schoolpreset{epigijon|eii} alone if you only need
-% the school (logo + default degree) and want to set \degree{} yourself.
+% To override one piece afterwards call \school{}/\schoollogo{}/\degree{}/\thesistype{}/
+% \thesistypeabbrev{} again, or use \schoolpreset{epigijon|eii} to set only the school.
 \degreepreset{it}
 
 \thesisdate{julio de 2026}     % month and year shown on the cover page

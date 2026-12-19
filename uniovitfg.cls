@@ -1,7 +1,9 @@
 %% ============================================================================
 %% uniovitfg.cls
 %% Unofficial LaTeX template for BSc/MSc theses (TFG/TFM)
-%% Escuela Politécnica de Ingeniería de Gijón - Universidad de Oviedo
+%% Universidad de Oviedo: Escuela Politécnica de Ingeniería de Gijón (EPI),
+%% Escuela de Ingeniería Informática (EII) and their degree presets
+%% (see \schoolpreset / \degreepreset below)
 %%
 %% Replicates the visual identity of the research group's Word template:
 %% same fonts (Aptos / Aptos Display), same corporate colors, same header
@@ -13,7 +15,7 @@
 %% main.tex with \thesislanguage{english}. See the \bilingual command below.
 %% ============================================================================
 \NeedsTeXFormat{LaTeX2e}
-\ProvidesClass{uniovitfg}[2026/07/29 v1.2 Universidad de Oviedo BSc/MSc thesis template]
+\ProvidesClass{uniovitfg}[2026/12/19 v1.3 Universidad de Oviedo BSc/MSc thesis template]
 
 \LoadClass[a4paper,11pt,twoside]{report}
 
@@ -59,20 +61,13 @@
 %% ---------------------------------------------------------------------------
 \RequirePackage{fontspec}
 
-%% Last-resort Carlito fallback: loaded by FILE NAME + extension
-%% (Carlito-Regular.ttf, not just "Carlito"). \IfFontExistsTF / a bare
-%% \setmainfont{Carlito} resolve font *names* through the OS's font
-%% manager (fontconfig on Linux, Core Text on macOS) -- Overleaf's compile
-%% containers don't register the "carlito" TeX package's bundled font
-%% files as OS fonts, so `\setmainfont{Carlito}` hard-errors there
-%% ("Font ... not loadable") even though the files are very much present.
-%% Giving fontspec a filename with a recognized extension instead makes
-%% XeTeX/LuaTeX resolve it via kpathsea (TeX's own file search across all
-%% texmf trees), independent of OS font registration -- this works
-%% anywhere the "carlito" package is installed, which is effectively every
-%% TeX Live/MiKTeX (it ships in collection-fontsrecommended). Don't
-%% simplify this back to `\setmainfont{Carlito}`: it compiles fine on a
-%% machine with Carlito installed as an OS font, then fails on Overleaf.
+%% Last-resort Carlito fallback, loaded by FILE NAME + extension
+%% (Carlito-Regular.ttf), never by the bare name "Carlito": a bare name is
+%% resolved through the OS font manager, and Overleaf's containers ship the
+%% "carlito" TeX package without registering it as an OS font, so
+%% `\setmainfont{Carlito}` hard-errors there. A file name is resolved via
+%% kpathsea (all TEXMF trees) and works wherever the package is installed.
+%% Don't simplify this back: it compiles locally, then fails on Overleaf.
 \IfFontExistsTF{Aptos}
   {\setmainfont{Aptos}}
   {\IfFontExistsTF{Calibri}
@@ -128,16 +123,11 @@
 %% ---------------------------------------------------------------------------
 \newcommand{\coverlogo}{img/logos/logouniovi-header.pdf}
 \newcommand{\headerlogoleft}{img/logos/logouniovi.pdf}
-% Default school logo shown top-right in the header (EPI Gijón). Override
-% with \schoollogo{...} for a different school -- see below.
+% Default school logo shown top-right in the header (EPI Gijón).
+% \schoolpreset{} sets the logo together with school and degree;
+% \schoollogo{path} overrides ONLY the header logo (e.g. for a school
+% without a preset, or after a preset).
 \newcommand{\headerlogoright}{img/logos/logoepigijon.pdf}
-
-% \schoollogo{path} switches the school logo shown top-right in the
-% header of every page (e.g. for the Escuela de Ingeniería Informática
-% instead of the default EPI Gijón). Call it together with \school{...}
-% in main.tex so the header logo and the cover's school-name text stay in
-% sync -- they are independent commands, not a single "school preset",
-% matching how \companylogo{}/\school{} already work.
 \newcommand{\schoollogo}[1]{\renewcommand{\headerlogoright}{#1}}
 
 %% If the thesis was done in collaboration with a company, \companylogo{}
@@ -176,7 +166,14 @@
   }}%
 }
 
+% Do NOT use \bilingual inside \caption{...} (it corrupts the .aux on the
+% second pass); use \bicaption{<es>}{<en>} for floats and lstlisting-free
+% captions instead.
 \newcommand{\bilingual}[2]{\ifthesisenglish #2\else #1\fi}
+% \bicaption{<es>}{<en>}: safe inside figure/table environments because the
+% language test happens BEFORE \caption sees its text, so \caption only ever
+% receives plain text (unlike \caption{\bilingual{..}{..}}).
+\newcommand{\bicaption}[2]{\ifthesisenglish\caption{#2}\else\caption{#1}\fi}
 
 %% ---------------------------------------------------------------------------
 %% Thesis metadata (set from main.tex)
@@ -186,14 +183,12 @@
 %% internship-based theses). Call \tutor{Name} / \companytutor{Name} once
 %% per person; the cover page shows each one on its own line: the
 %% institution logo on the left (university logo, or \companylogo{} for
-%% company tutors), then a role label and the name. No personal photo.
+%% company tutors), then a role label and the name.
 %%
 %% Implementation note: each \tutor/\companytutor call just appends one
 %% self-contained row to an accumulator macro (\gappto, from etoolbox,
 %% appends WITHOUT expanding, so \bilingual/\headerlogoleft stay untouched
 %% until \maketitle actually typesets them).
-\newcounter{academictutorcount}
-\newcounter{companytutorcount}
 \newcommand{\@academiccreditrows}{}
 \newcommand{\@companycreditrows}{}
 
@@ -213,8 +208,7 @@
   \fi
 }
 
-% One tutor row: institution logo (left), then role + name. No personal
-% photo avatar. Tutors are listed one per line (not paired), so each row
+% One tutor row: institution logo (left), then role + name. Tutors are listed one per line (not paired), so each row
 % just closes itself with "\\".
 %
 % Vertical centering note: a plain \includegraphics box has all of its
@@ -242,11 +236,9 @@
 }
 
 \newcommand{\tutor}[1]{%
-  \stepcounter{academictutorcount}%
   \gappto{\@academiccreditrows}{\tutorcell{\headerlogoleft}{\bilingual{Tutor académico}{Academic Supervisor}}{#1}}%
 }
 \newcommand{\companytutor}[1]{%
-  \stepcounter{companytutorcount}%
   \gappto{\@companycreditrows}{\tutorcell{\@companylogopath}{\bilingual{Tutor en empresa}{Company Supervisor}}{#1}}%
 }
 
@@ -399,43 +391,20 @@
 %% ---------------------------------------------------------------------------
 %% Fake small caps for chapter titles
 %% ---------------------------------------------------------------------------
-%% \scshape only produces real small-caps glyphs when the active font has an
-%% OpenType "smcp" table. Aptos/Aptos Display and Calibri/Calibri Light do;
-%% the last-resort Carlito fallback does not -- confirmed empirically: XeTeX
-%% just substitutes the regular upright shape and warns "Font shape .../sc
-%% undefined". So a chapter title styled with plain \scshape looked
-%% completely different (no small caps at all) depending on which of the
-%% three font tiers resolved on the compiling machine -- this is exactly
-%% why a PDF built by GitHub Actions (whose container has none of
-%% Aptos/Calibri installed, so it always lands on the Carlito tier) looked
-%% different from a PDF built locally on a machine with Calibri or Aptos.
+%% \scshape gives real small caps only if the font has an OpenType "smcp"
+%% table (Aptos, Calibri do; the Carlito fallback does not, so CI builds
+%% looked different from local ones). \fakesmallcaps{<small size>}{<text>}
+%% avoids that: it maps over <text> and re-typesets every lowercase letter
+%% as an uppercase letter at <small size>, so all font tiers look the same.
 %%
-%% \fakesmallcaps{<small size>}{<text>} sidesteps the font-feature
-%% dependency entirely: it walks <text> character by character and
-%% re-typesets every character \MakeUppercase would change (i.e. every
-%% originally-lowercase letter) in uppercase at <small size>, leaving
-%% already-uppercase characters (and spaces/digits/punctuation) at whatever
-%% size was already active. Since this never relies on the font actually
-%% having small-caps glyphs, it looks identical on all three fallback
-%% tiers -- that's the whole point.
-%%
-%% Two implementation details below were only found by rendering and
-%% inspecting the output, not by reading the expl3 docs -- don't
-%% "simplify" either one back out:
-%%   - Must map with \str_map_inline:Nn (string mapping), not
-%%     \tl_map_inline:nn (token-list mapping): tl mapping silently drops
-%%     space tokens between words, which runs every word in a title
-%%     together with no error, just wrong output.
-%%   - <text> is expanded ("x") into a string BEFORE mapping, so a
-%%     fully-expandable macro like \thechapter (a bare arabic numeral)
-%%     resolves to its digit(s) first. Skipping this prints the literal
-%%     control-sequence name ("\thechapter") as text instead of "1".
-%% Consequence: <text> must be plain text plus fully-expandable macros
-%% (numeral counters etc.) -- NOT arbitrary formatting commands like
-%% \textbf{...}, which are not expandable and would print literally
-%% instead of being executed. Chapter titles in this template are plain
-%% text, so this isn't a real-world limitation here.
-\RequirePackage{xparse}
+%% Two details found only by rendering -- don't "simplify" either back out:
+%%   - Map with \str_map_inline:Nn (string mapping), NOT \tl_map_inline:nn:
+%%     the latter silently drops spaces, running every word together.
+%%   - <text> is expanded ("x") into a string BEFORE mapping, so e.g.
+%%     \thechapter resolves to its digit; otherwise the literal
+%%     "\thechapter" is printed.
+%% Hence <text> must be plain text plus fully-expandable macros (no
+%% \textbf{...} etc.); chapter titles here are plain text.
 \ExplSyntaxOn
 \NewDocumentCommand{\fakesmallcaps}{mm}{%
   \group_begin:
@@ -461,12 +430,12 @@
 % through the character-by-character machinery), and "~" is babel's active
 % non-breaking-space character, which \fakesmallcaps's string-expansion
 % step should not be trusted to pass through unchanged.
-% \hyphenpenalty/\exhyphenpenalty=10000 on every heading level below
-% disables both normal and explicit (hard-hyphen) word breaks in titles,
-% so a long word never splits across two lines -- it overflows or wraps
-% whole instead.
+% \nohyph disables both normal and explicit (hard-hyphen) word breaks in
+% titles, so a long word never splits across two lines -- it overflows or
+% wraps whole instead. Used on every heading level below.
+\newcommand{\nohyph}{\hyphenpenalty=10000\exhyphenpenalty=10000 }
 \titleformat{\chapter}[block]
-  {\normalfont\RaggedLeft\bfseries\thesisdisplayfont\fontsize{24}{28}\selectfont\color{uoTeal}\hyphenpenalty=10000\exhyphenpenalty=10000}
+  {\normalfont\RaggedLeft\bfseries\thesisdisplayfont\fontsize{24}{28}\selectfont\color{uoTeal}\nohyph}
   {\fakesmallcaps{17}{\chaptertitlename}~\thechapter}
   {0.6em}
   {\fakesmallcaps{17}}
@@ -474,7 +443,7 @@
 
 % Section: "N.M. Name", small caps, medium teal (Word "Heading 2")
 \titleformat{\section}
-  {\normalfont\scshape\thesisdisplayfont\fontsize{16}{19}\selectfont\color{uoTealMedium}\hyphenpenalty=10000\exhyphenpenalty=10000}
+  {\normalfont\scshape\thesisdisplayfont\fontsize{16}{19}\selectfont\color{uoTealMedium}\nohyph}
   {\thesection.}
   {0.5em}
   {}
@@ -482,7 +451,7 @@
 
 % Subsection: "N.M.P. name", no small caps, light teal (Word "Heading 3")
 \titleformat{\subsection}
-  {\normalfont\fontsize{14}{17}\selectfont\color{uoTealLight}\hyphenpenalty=10000\exhyphenpenalty=10000}
+  {\normalfont\fontsize{14}{17}\selectfont\color{uoTealLight}\nohyph}
   {\thesubsection.}
   {0.5em}
   {}
@@ -490,7 +459,7 @@
 
 % Subsubsection (Word "Heading 4")
 \titleformat{\subsubsection}
-  {\normalfont\color{uoTealLight}\hyphenpenalty=10000\exhyphenpenalty=10000}
+  {\normalfont\color{uoTealLight}\nohyph}
   {\thesubsubsection.}
   {0.5em}
   {}
@@ -504,13 +473,19 @@
 %% ---------------------------------------------------------------------------
 %% Header / footer (logos + running chapter title + page number)
 %% ---------------------------------------------------------------------------
+% \setheaderlogos: shared by the fancy and nofooter styles -- both logos
+% and no header/footer rules. "-0.5\height" on every header zone centers
+% each one on the same baseline, so the two (differently-shaped) logos and
+% the running chapter title all line up vertically no matter their size.
+\newcommand{\setheaderlogos}{%
+  \fancyhead[L]{\raisebox{-0.5\height}{\headerlogoleftimage}}%
+  \fancyhead[R]{\raisebox{-0.5\height}{\includegraphics[height=1cm]{\headerlogoright}}}%
+  \renewcommand{\headrulewidth}{0pt}%
+  \renewcommand{\footrulewidth}{0pt}%
+}
 \pagestyle{fancy}
 \fancyhf{}
-% "-0.5\height" on every header zone centers each one on the same
-% baseline, so the two (differently-shaped) logos and the running
-% chapter title all line up vertically no matter their own size.
-\fancyhead[L]{\raisebox{-0.5\height}{\headerlogoleftimage}}
-\fancyhead[R]{\raisebox{-0.5\height}{\includegraphics[height=1cm]{\headerlogoright}}}
+\setheaderlogos
 % \leftmark itself can't be fed to \fakesmallcaps: babel wraps whatever
 % \markboth stores in \protect\foreignlanguage{...}{...} (so the running
 % head keeps the right hyphenation/language context even if read back on a
@@ -524,8 +499,6 @@
 \newcommand{\@currentchaptertitle}{}
 \fancyhead[C]{\raisebox{-0.5\height}{\thesisdisplayfont\normalsize\bfseries\color{uoTeal}\fakesmallcaps{7.9}{\@currentchaptertitle}}}
 \fancyfoot[R]{\thepage}
-\renewcommand{\headrulewidth}{0pt}
-\renewcommand{\footrulewidth}{0pt}
 % Word's STYLEREF field only ever pulled the chapter name (no "Chapter N"
 % prefix), so the running head mark should only store the title text.
 \renewcommand{\chaptermark}[1]{\gdef\@currentchaptertitle{#1}\markboth{#1}{}}
@@ -534,10 +507,7 @@
 % (Statement of Authorship, Acknowledgements), just like in the Word file.
 \fancypagestyle{nofooter}{%
   \fancyhf{}
-  \fancyhead[L]{\raisebox{-0.5\height}{\headerlogoleftimage}}
-  \fancyhead[R]{\raisebox{-0.5\height}{\includegraphics[height=1cm]{\headerlogoright}}}
-  \renewcommand{\headrulewidth}{0pt}
-  \renewcommand{\footrulewidth}{0pt}
+  \setheaderlogos
 }
 
 %% ---------------------------------------------------------------------------
@@ -551,7 +521,7 @@
 \newcommand{\frontmatterlist}[1]{%
   \begingroup
     \titleformat{\chapter}[block]
-      {\normalfont\fontsize{14}{17}\selectfont\color{uoTeal}\hyphenpenalty=10000\exhyphenpenalty=10000}
+      {\normalfont\fontsize{14}{17}\selectfont\color{uoTeal}\nohyph}
       {}{0pt}{}
     \titlespacing*{\chapter}{0pt}{0pt}{10pt}
     #1
@@ -655,9 +625,6 @@
 \newcommand{\coversubtitle}[1]{%
   {\fontsize{15}{18}\selectfont\color{uoGray}\centering #1\par}%
 }
-\newcommand{\coversubtitlebold}[1]{%
-  {\fontsize{15}{18}\selectfont\color{uoGray}\bfseries\centering #1\par}%
-}
 
 % A group of supervisor cells, one per line: institution logo, role +
 % name (see \tutorcell). #1 = accumulated \tutorcell{...} calls
@@ -694,12 +661,8 @@
     {\fontsize{17}{20}\selectfont\color{uoGray}\bfseries \@author}
   \end{center}
   \vspace{2em}
-  \ifnum\value{academictutorcount}>0
-    \creditgroup{\@academiccreditrows}
-  \fi
-  \ifnum\value{companytutorcount}>0
-    \creditgroup{\@companycreditrows}
-  \fi
+  \ifdefempty{\@academiccreditrows}{}{\creditgroup{\@academiccreditrows}}
+  \ifdefempty{\@companycreditrows}{}{\creditgroup{\@companycreditrows}}
   \vfill
   \begin{flushright}
     {\fontsize{15}{18}\selectfont\color{uoGray}\@thesisdate\par}

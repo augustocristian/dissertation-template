@@ -10,7 +10,7 @@
   packages\ldots).
 }
 
-% See ch03's note: \bilingual must not be used directly inside a caption
+% Like \bicaption (uniovitfg.cls): \bilingual must not be used directly inside a caption
 % (here, the lstlisting "caption=" key), so resolve it to a plain macro
 % first.
 \ifthesisenglish\def\ExampleListingCaption{Example code snippet}\else\def\ExampleListingCaption{Ejemplo de fragmento de código}\fi

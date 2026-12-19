@@ -10,11 +10,7 @@
 % ---- Package 1: human resources ---------------------------------------------
 \begin{table}[htbp]
   \centering\small\setlength{\tabcolsep}{3pt}
-  \ifthesisenglish %chktex 1
-    \caption{Budget, package 1: human resources}
-  \else
-    \caption{Presupuesto, paquete 1: recursos humanos}
-  \fi%
+  \bicaption{Presupuesto, paquete 1: recursos humanos}{Budget, package 1: human resources}
   \label{tab:ch03-budget-pkg1}
   \begin{tabularx}{\textwidth}{@{}p{1.3cm}Xp{1.3cm}rrr@{}}
     \toprule
@@ -33,21 +29,17 @@
 % ---- Package 2: hardware ----------------------------------------------------
 \begin{table}[htbp]
   \centering\small\setlength{\tabcolsep}{3pt}
-  \ifthesisenglish %chktex 1
-    \caption{Budget, package 2: hardware}
-  \else
-    \caption{Presupuesto, paquete 2: hardware}
-  \fi%
+  \bicaption{Presupuesto, paquete 2: hardware}{Budget, package 2: hardware}
   \label{tab:ch03-budget-pkg2}
   \begin{tabularx}{\textwidth}{@{}p{1.3cm}Xp{1.3cm}rrr@{}}
     \toprule
     \budgethead{2}
     \midrule
     \budgetgroup{2.1}{\bilingual{Equipo de desarrollo}{Development equipment}}
-    \budgetrow{2.1.1}{\bilingual{Portátil de desarrollo}{Development laptop}}{\bilingual{U}{U}}{1}{1200.00}
-    \budgetrow{2.1.2}{\bilingual{Monitor externo}{External monitor}}{\bilingual{U}{U}}{1}{250.00}
+    \budgetrow{2.1.1}{\bilingual{Portátil de desarrollo}{Development laptop}}{U}{1}{1200.00}
+    \budgetrow{2.1.2}{\bilingual{Monitor externo}{External monitor}}{U}{1}{250.00}
     \budgetgroup{2.2}{\bilingual{Periféricos}{Peripherals}}
-    \budgetrow{2.2.1}{\bilingual{Teclado y ratón}{Keyboard and mouse}}{\bilingual{U}{U}}{1}{60.00}
+    \budgetrow{2.2.1}{\bilingual{Teclado y ratón}{Keyboard and mouse}}{U}{1}{60.00}
     \budgettotal{\bilingual{PAQUETE 2}{PACKAGE 2}}
     \bottomrule
   \end{tabularx}
@@ -56,19 +48,15 @@
 % ---- Package 3: software ----------------------------------------------------
 \begin{table}[htbp]
   \centering\small\setlength{\tabcolsep}{3pt}
-  \ifthesisenglish %chktex 1
-    \caption{Budget, package 3: software}
-  \else
-    \caption{Presupuesto, paquete 3: software}
-  \fi%
+  \bicaption{Presupuesto, paquete 3: software}{Budget, package 3: software}
   \label{tab:ch03-budget-pkg3}
   \begin{tabularx}{\textwidth}{@{}p{1.3cm}Xp{1.3cm}rrr@{}}
     \toprule
     \budgethead{3}
     \midrule
     \budgetgroup{3.1}{\bilingual{Licencias}{Licenses}}
-    \budgetrow{3.1.1}{\bilingual{Licencia del entorno de desarrollo}{Development environment license}}{\bilingual{U}{U}}{1}{199.00}
-    \budgetrow{3.1.2}{\bilingual{Herramienta de modelado}{Modelling tool}}{\bilingual{U}{U}}{1}{150.00}
+    \budgetrow{3.1.1}{\bilingual{Licencia del entorno de desarrollo}{Development environment license}}{U}{1}{199.00}
+    \budgetrow{3.1.2}{\bilingual{Herramienta de modelado}{Modelling tool}}{U}{1}{150.00}
     \budgetgroup{3.2}{\bilingual{Servicios en la nube}{Cloud services}}
     \budgetrow{3.2.1}{\bilingual{Alojamiento del prototipo}{Prototype hosting}}{\bilingual{meses}{months}}{3}{25.00}
     \budgettotal{\bilingual{PAQUETE 3}{PACKAGE 3}}
@@ -79,18 +67,14 @@
 % ---- Package 4: other costs -------------------------------------------------
 \begin{table}[htbp]
   \centering\small\setlength{\tabcolsep}{3pt}
-  \ifthesisenglish %chktex 1
-    \caption{Budget, package 4: other costs}
-  \else
-    \caption{Presupuesto, paquete 4: otros gastos}
-  \fi%
+  \bicaption{Presupuesto, paquete 4: otros gastos}{Budget, package 4: other costs}
   \label{tab:ch03-budget-pkg4}
   \begin{tabularx}{\textwidth}{@{}p{1.3cm}Xp{1.3cm}rrr@{}}
     \toprule
     \budgethead{4}
     \midrule
     \budgetgroup{4.1}{\bilingual{Gastos varios}{Miscellaneous}}
-    \budgetrow{4.1.1}{\bilingual{Material de oficina}{Office supplies}}{\bilingual{U}{U}}{1}{40.00}
+    \budgetrow{4.1.1}{\bilingual{Material de oficina}{Office supplies}}{U}{1}{40.00}
     \budgetrow{4.1.2}{\bilingual{Desplazamientos a reuniones}{Travel to meetings}}{\bilingual{viajes}{trips}}{6}{12.00}
     \budgettotal{\bilingual{PAQUETE 4}{PACKAGE 4}}
     \bottomrule
@@ -98,36 +82,32 @@
 \end{table}
 
 % ---- Summary: packages, overheads, profit and VAT ---------------------------
-% Percentages as in the reference tender budget; set a rate to 0 (or delete
-% its row) if your thesis does not need it.
+% Rates (\budgetrateoh, \budgetrateprofit, \budgetratevat) are defined in
+% ch03_budget_macros.tex; the row labels below print the same values.
 \edef\budgetpem{\fpeval{round(\budgetpkgval{1}+\budgetpkgval{2}+\budgetpkgval{3}+\budgetpkgval{4},2)}}
-\edef\budgetgg{\fpeval{round(0.12*\budgetpem,2)}}
-\edef\budgetbi{\fpeval{round(0.06*\budgetpem,2)}}
+\edef\budgetgg{\fpeval{round(\budgetrateoh*\budgetpem,2)}}
+\edef\budgetbi{\fpeval{round(\budgetrateprofit*\budgetpem,2)}}
 \edef\budgetsub{\fpeval{round(\budgetpem+\budgetgg+\budgetbi,2)}}
-\edef\budgetiva{\fpeval{round(0.21*\budgetsub,2)}}
+\edef\budgetiva{\fpeval{round(\budgetratevat*\budgetsub,2)}}
 \edef\budgetgrand{\fpeval{round(\budgetsub+\budgetiva,2)}}
 \begin{table}[htbp]
   \centering\small\setlength{\tabcolsep}{4pt}
-  \ifthesisenglish %chktex 1
-    \caption{Initial budget: summary}
-  \else
-    \caption{Presupuesto inicial: resumen}
-  \fi%
-  \label{tab:ch03-budget-total}
+  \bicaption{Presupuesto inicial: resumen}{Initial budget: summary}
+  \label{tab:ch03-budget-initial-summary}
   \begin{tabularx}{\textwidth}{@{}Xr@{}}
     \toprule
     \rowcolor{uoTeal}{\color{white}\bfseries\bilingual{Paquetes}{Packages}} & \\
     \midrule
-    \textbf{\bilingual{Paquete 1: Recursos humanos}{Package 1: Human resources}} & \budgetmoney{\budgetpkgval{1}} \\
-    \textbf{\bilingual{Paquete 2: Hardware}{Package 2: Hardware}} & \budgetmoney{\budgetpkgval{2}} \\
-    \textbf{\bilingual{Paquete 3: Software}{Package 3: Software}} & \budgetmoney{\budgetpkgval{3}} \\
-    \textbf{\bilingual{Paquete 4: Otros gastos}{Package 4: Other costs}} & \budgetmoney{\budgetpkgval{4}} \\
+    \textbf{\budgetpkgname{1}} & \budgetmoney{\budgetpkgval{1}} \\
+    \textbf{\budgetpkgname{2}} & \budgetmoney{\budgetpkgval{2}} \\
+    \textbf{\budgetpkgname{3}} & \budgetmoney{\budgetpkgval{3}} \\
+    \textbf{\budgetpkgname{4}} & \budgetmoney{\budgetpkgval{4}} \\
     \midrule
     \rowcolor{uoTeal!12}\textbf{\bilingual{Total paquetes (PEM)}{Total packages (PEM)}} & \textbf{\budgetmoney{\budgetpem}} \\
-    \bilingual{Gastos generales (12\,\% PEM)}{Overheads (12\,\% PEM)} & \budgetmoney{\budgetgg} \\
-    \bilingual{Beneficio industrial (6\,\% PEM)}{Industrial profit (6\,\% PEM)} & \budgetmoney{\budgetbi} \\
+    \bilingual{Gastos generales (\budgetpct{\budgetrateoh} PEM)}{Overheads (\budgetpct{\budgetrateoh} PEM)} & \budgetmoney{\budgetgg} \\
+    \bilingual{Beneficio industrial (\budgetpct{\budgetrateprofit} PEM)}{Industrial profit (\budgetpct{\budgetrateprofit} PEM)} & \budgetmoney{\budgetbi} \\
     \rowcolor{uoTeal!12}\textbf{Total} & \textbf{\budgetmoney{\budgetsub}} \\
-    \bilingual{IVA (21\,\%)}{VAT (21\,\%)} & \budgetmoney{\budgetiva} \\
+    \bilingual{IVA (\budgetpct{\budgetratevat})}{VAT (\budgetpct{\budgetratevat})} & \budgetmoney{\budgetiva} \\
     \midrule
     \rowcolor{uoTeal!25}\textbf{\bilingual{Total presupuesto}{Total budget}} & \textbf{\budgetmoney{\budgetgrand}} \\
     \bottomrule
