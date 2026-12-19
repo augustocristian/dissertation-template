@@ -15,23 +15,22 @@ IEEE y PDF automático.
 
 </div>
 
----
+Tú editas `main.tex` (metadatos) y `chapters/*.tex` (contenido); el diseño vive en
+`uniovitfg.cls` y rara vez hay que tocarlo. Los capítulos de ejemplo documentan
+cada función.
 
 ## Índice
 
-1. [Qué cambiar](#qué-cambiar)
-2. [Compilar](#compilar)
-   - [Dev Container (por defecto)](#opción-1-dev-container-por-defecto)
-   - [Instalación local (sin Docker)](#opción-2-instalación-local-sin-docker)
-   - [Overleaf](#overleaf)
-3. [PDF automático](#pdf-automático)
-4. [Estructura](#estructura)
-5. [Personalización](#personalización)
-6. [Problemas frecuentes](#problemas-frecuentes)
+1. [Qué cambiar](#1-qué-cambiar)
+2. [Compilar](#2-compilar) — [Dev Container](#dev-container-por-defecto) · [Instalación local](#instalación-local-opcional) · [Overleaf](#overleaf)
+3. [CI y PDF publicado](#3-ci-y-pdf-publicado)
+4. [Estructura del repositorio](#4-estructura-del-repositorio)
+5. [Personalización](#5-personalización)
+6. [Solución de problemas](#6-solución-de-problemas)
 
 ---
 
-## Qué cambiar
+## 1. Qué cambiar
 
 1. **Crea tu repo**: `Use this template` → repositorio **privado** llamado
    `{TFG|TFM}<AÑO(YY)>-{EII|EPI}-<APELLIDO><NOMBRE>`, compartido con **todos** tus tutores.
@@ -41,7 +40,7 @@ IEEE y PDF automático.
 |---|---|---|
 | Idioma | `\thesislanguage{}` | `spanish` / `english` |
 | Título | `\title{}` | |
-| Autor/a | `\author{}` | `Nombre Apellido1 Apellido2` (el PDF depende de este orden) |
+| Autor/a | `\author{}` | `Nombre Apellido1 Apellido2` (el nombre del PDF depende de este orden) |
 | Tutores | `\tutor{}` | Uno por tutor |
 | Tutor de empresa | `\companytutor{}` + `\companylogo{}` | Solo en empresa; si no, borra ambas |
 | Escuela/titulación | `\degreepreset{}` | `it`, `datos`, `master`, `software` |
@@ -49,113 +48,105 @@ IEEE y PDF automático.
 | Comentarios de revisión | `\usepackage[showcomments,showtodos]{extracommands}` | Antes de entregar, quita las opciones |
 
 3. **Tus textos**: `declaration.tex`, `acknowledgements.tex`, `abstract.tex`,
-   `chapters/ch01…ch10_*.tex` y `bibliography.bib`. Mantén los
-   `\chapter`/`\section`.
-4. **Limpia el ejemplo**: marcadores `\TODO`/`\augusto`/`\student` del
-   capítulo 1, `sheets/ch03_risk_sheet_example.tex`, `snippets/Average.java`, tabla y
-   figura de ejemplo, y `img/logos/company_logo_placeholder.png` (sustitúyelo o bórralo).
+   `chapters/ch01…ch10_*.tex` y `bibliography.bib`. Mantén los `\chapter`/`\section`.
+4. **Limpia el ejemplo**: marcadores `\TODO`/`\augusto`/`\student` del capítulo 1,
+   `sheets/ch03_*.tex`, `snippets/Average.java`, tablas y figuras de ejemplo, y
+   `img/logos/company_logo_placeholder.png` (sustitúyelo o bórralo).
 
 ---
 
-## Compilar
+## 2. Compilar
 
-Requisito común: **XeLaTeX + biber** (no vale `pdflatex`). Secuencia:
+Hace falta **XeLaTeX + biber** (`pdflatex` no vale). Secuencia manual:
 
 ```bash
 xelatex main.tex && biber main && xelatex main.tex && xelatex main.tex
 ```
 
-### Opción 1: Dev Container (por defecto)
+### Dev Container (por defecto)
 
-GitHub Actions compila dentro de este mismo Dev Container (`devcontainer.json`
-es la única fuente de verdad: imagen `texlive/texlive:latest-full` fijada por
-digest), así que el PDF local y el de CI coinciden. No instalas LaTeX.
+[`.devcontainer/devcontainer.json`](.devcontainer/devcontainer.json) es la única fuente
+de verdad del entorno (imagen `texlive/texlive:latest-full` fijada por digest) y CI
+compila dentro del mismo contenedor, así que tu PDF y el de CI coinciden. No instalas LaTeX.
 
-1. Instala [Docker](https://docs.docker.com/get-docker/) y [VSCode](https://code.visualstudio.com/) con la extensión
-   [Dev Containers](https://marketplace.visualstudio.com/items?itemName=ms-vscode-remote.remote-containers).
+1. Instala [Docker](https://docs.docker.com/get-docker/) y [VSCode](https://code.visualstudio.com/)
+   con la extensión [Dev Containers](https://marketplace.visualstudio.com/items?itemName=ms-vscode-remote.remote-containers).
 2. Abre la carpeta y pulsa **Reopen in Container** (la primera vez descarga ~5 GB).
-3. Abre `main.tex`: se compila solo cada vez que guardas (`Ctrl+S`); también puedes pulsar ▶ (`Ctrl+Alt+B`). Ya está
-   configurada la receta `xelatex ➜ biber ➜ xelatex ➜ xelatex`.
+3. Abre `main.tex`: se compila al guardar (`Ctrl+S`) o con ▶ (`Ctrl+Alt+B`), con la receta
+   `xelatex ➜ biber ➜ xelatex ➜ xelatex`. El contenedor instala también LaTeX Workshop,
+   GitLens y Claude Code.
 
-Sin VSCode: `docker run --rm -v "$PWD":/work -w /work texlive/texlive:latest-full@sha256:4817e449593b3a0ae547200910a337721633926d5dbcd3116ec718e3be1f988d bash -c "xelatex main.tex && biber main && xelatex main.tex && xelatex main.tex"`
-(en PowerShell, `${PWD}` en lugar de `$PWD`).
+Desde la terminal (dentro del contenedor, o en cualquier sitio con `make`):
 
-### Opción 2: instalación local (sin Docker)
+| Comando | Qué hace |
+|---|---|
+| `make` / `make pdf` | Compila `main.pdf` si cambió algo y lo comprueba |
+| `make rebuild` | Limpia todo y compila desde cero (lo que hace CI) |
+| `make quick` | Una sola pasada de XeLaTeX (vista previa rápida) |
+| `make check` | Falla si hay errores de LaTeX o referencias sin resolver |
+| `make clean` / `make distclean` | Borra auxiliares / auxiliares + `main.pdf` |
+| `make name` | Muestra el nombre que CI dará al PDF |
+| `make docker` | `make rebuild` en la imagen fijada, sin LaTeX local (en Windows, desde Git Bash) |
+| `make help` | Lista los objetivos |
 
-Desactivada por defecto: no hay `.vscode/settings.json` en el repo. Úsala solo si no puedes usar Docker.
+### Instalación local (opcional)
 
-1. Instala una distribución: [MiKTeX](https://miktex.org/download) (Windows),
-   [MacTeX](https://www.tug.org/mactex/) (macOS) o `sudo apt install texlive-full` (Linux).
-   Comprueba `xelatex --version` y `biber --version`.
-2. Instala la extensión [LaTeX Workshop](https://marketplace.visualstudio.com/items?itemName=James-Yu.latex-workshop).
-3. Crea `.vscode/settings.json` (git lo ignora) con:
+Solo si no puedes usar Docker.
 
-   ```json
-   {
-     "latex-workshop.latex.tools": [
-       { "name": "xelatex", "command": "xelatex",
-         "args": ["-synctex=1", "-interaction=nonstopmode", "-file-line-error", "%DOC%"] },
-       { "name": "biber", "command": "biber", "args": ["%DOCFILE%"] }
-     ],
-     "latex-workshop.latex.recipes": [
-       { "name": "xelatex ➜ biber ➜ xelatex ➜ xelatex",
-         "tools": ["xelatex", "biber", "xelatex", "xelatex"] }
-     ],
-     "latex-workshop.latex.recipe.default": "first"
-   }
-   ```
-4. Abre `main.tex` y pulsa ▶ (`Ctrl+Alt+B`).
+1. Instala [MiKTeX](https://miktex.org/download) (Windows), [MacTeX](https://www.tug.org/mactex/)
+   (macOS) o `sudo apt install texlive-full` (Linux). Comprueba `xelatex --version` y `biber --version`.
+2. Instala la extensión [LaTeX Workshop](https://marketplace.visualstudio.com/items?itemName=James-Yu.latex-workshop)
+   y copia a tu `.vscode/settings.json` (git lo ignora) los ajustes `latex-workshop.latex.tools` y
+   `latex-workshop.latex.recipes` de [`devcontainer.json`](.devcontainer/devcontainer.json).
+3. Abre `main.tex` y pulsa ▶, o ejecuta `make` en la terminal.
 
 ### Overleaf
 
-`New Project` → `Upload Project` con el contenido de esta carpeta en la
-**raíz** (o importa desde GitHub). `% !TeX program = xelatex` en la primera
-línea de `main.tex` selecciona XeLaTeX; si falla `fontspec`, comprueba en el
-menú que `Compiler` sea XeLaTeX. Usa Carlito en lugar de Aptos (normal).
+`New Project` → `Upload Project` (o importa desde GitHub) con `main.tex` en la **raíz**.
+
+- Menú → *Compiler* = **XeLaTeX**, y *Main document* = `main.tex`.
+- Verás Carlito en vez de Aptos: es normal.
+- Si se comporta raro, *Recompile from scratch* (o limpia la caché).
+- Sube solo los ficheros LaTeX; no hacen falta `.claude/`, `.github/`, `.devcontainer/` ni los
+  ficheros generados (`.aux`, `.pdf`…).
 
 ---
 
-## PDF automático
+## 3. CI y PDF publicado
 
-[`build-thesis.yml`](.github/workflows/build-thesis.yml) compila en cada
-`push` (o a mano en *Actions* → *Run workflow*). Si hay errores o referencias
-sin resolver, falla y no publica nada.
+[`build-thesis.yml`](.github/workflows/build-thesis.yml) compila en cada `push` (o a mano en
+*Actions* → *Run workflow*). Si hay errores o referencias sin resolver, falla y no publica.
 
-Nombre del PDF, calculado a partir de `main.tex`:
+El PDF se llama `{año}-{escuela}-{TFG|TFM}-{ApellidosNombre}-{rama}-{commit}.pdf`, p. ej.
+`2026-epigijon-TFG-PerezGomezMariaJose-main-56a922a.pdf`, calculado desde `main.tex`
+(`make name` para probarlo):
 
-```
-{año}-{escuela}-{TFG|TFM}-{ApellidosNombre}-{rama}-{commit}.pdf
- 2026-epigijon-TFG-PerezGomezMariaJose-main-56a922a.pdf
-```
-
-- `año`: último año de 4 cifras en `\thesisdate`.
-- `escuela`: `epigijon`/`eii` según el último `\degreepreset`/`\schoolpreset`.
+- `año`: último año de 4 cifras de `\thesisdate`.
+- `escuela`: `epigijon`/`eii` según el último `\degreepreset`/`\schoolpreset` (por defecto `epigijon`).
 - `TFM` solo con `\degreepreset{master}`.
 - `ApellidosNombre`: `\author` sin tildes; las **dos últimas palabras** son los apellidos.
-
-Prueba local: `bash .github/scripts/pdf-name.sh`.
 
 **Descarga**: el PDF de `main` está en la release
 [`latest-pdf`](https://github.com/augustocristian/dissertation-template/releases/tag/latest-pdf)
 (sin login). Otras ramas solo generan el artefacto `thesis-pdf` (30 días, con login).
 
-> En tu propio repo, cambia `augustocristian/dissertation-template` en los
-> badges y activa *Settings → Actions → General → Workflow permissions →
-> Read and write* para que se cree la release.
+> En tu repo, cambia `augustocristian/dissertation-template` en los badges y activa
+> *Settings → Actions → General → Workflow permissions → Read and write* para que se cree la release.
 
 ---
 
-## Estructura
+## 4. Estructura del repositorio
 
 ```
 📁 .
-├── 🐳 .devcontainer/devcontainer.json    ← compilación en contenedor (por defecto)
-├── 📄 main.tex                           ← datos del TFG/TFM + conmutador de idioma
-├── 🎨 uniovitfg.cls                      ← la plantilla en sí (fuentes, colores, estilos)
+├── 📄 main.tex                           ← datos del TFG/TFM, idioma y orden de capítulos
+├── 🎨 uniovitfg.cls                      ← la plantilla en sí (fuentes, colores, estilos, presets)
 ├── 🧩 extracommands.sty                  ← \step, \TODO y comentarios de revisión (\augusto, ...)
 ├── 📝 declaration.tex                    ← Declaración de autoría / Statement of Authorship
 ├── 🙏 acknowledgements.tex               ← Agradecimientos / Acknowledgements
-├── 📋 abstract.tex                       ← Resumen (portadilla, reinicia la página en 1)
+├── 📋 abstract.tex                       ← Resumen/Abstract (aquí la numeración vuelve a 1)
+├── 🔖 bibliography.bib                   ← referencias (IEEE)
+├── 🛠️ Makefile                           ← make / rebuild / check / docker ...
 ├── 📚 chapters/
 │   ├── 📖 ch01_general_description.tex
 │   ├── 📖 ch02_introduction.tex
@@ -167,57 +158,55 @@ Prueba local: `bash .github/scripts/pdf-name.sh`.
 │   ├── 📖 ch08_manuals.tex
 │   ├── 📖 ch09_conclusions.tex
 │   └── 📖 ch10_appendices.tex
-├── 🗂️ sheets/
-│   └── 📇 risk_sheet_example.tex         ← ejemplo de "ficha"
+├── 🗂️ sheets/                            ← ch03_*.tex: presupuesto y ficha de riesgos de ejemplo
 ├── 💻 snippets/
 │   └── ☕ Average.java                   ← ejemplo de código en fichero aparte
-├── 📊 img/diagrams/                     ← diagramas de Gantt en TikZ (colores fishualize)
-├── 🔖 bibliography.bib                   ← referencias (IEEE)
 ├── 🖼️ img/
-│   └── 🏛️ logos/                         ← logotipos institucionales (PDF vectorial)
+│   ├── 📊 diagrams/                      ← figuras TikZ: chXX_figYY_<nombre>.tex + auxiliares (paleta, macros)
+│   ├── 🏛️ logos/                         ← logotipos institucionales (PDF vectorial) y de empresa
+│   └── 🦑 giis-footer.svg                ← logo del pie de este README
+├── 🐳 .devcontainer/devcontainer.json    ← compilación en contenedor (por defecto)
+├── 🎨 .claude/palettes/                  ← paletas fishualize (colores de figuras)
 └── 🤖 .github/
     ├── ⚙️ workflows/build-thesis.yml     ← compila y publica el PDF
-    └── 🏷️ scripts/pdf-name.sh            ← calcula el nombre del PDF
+    ├── 🏷️ scripts/pdf-name.sh            ← calcula el nombre del PDF
+    └── 📦 dependabot.yml                 ← actualiza las acciones fijadas
 ```
 
 ---
 
-## Convención de nombres
+## 5. Personalización
 
-`chXX` = número del capítulo; `YY` = número de la figura dentro del capítulo.
+### Idioma
 
-| Qué | Patrón | Ejemplo |
-|---|---|---|
-| Fichero de figura | `img/diagrams/chXX_figYY_<nombre>.tex` | `ch03_fig06_burndown.tex` |
-| Auxiliar compartido (paleta, macros) | `chXX_<nombre>.tex` | `ch03_gantt_palette.tex` |
-| Tabla / ficha | `sheets/chXX_<nombre>.tex` | `sheets/ch03_budget_initial.tex` |
-| Etiqueta | `fig:chXX-<nombre>`, `tab:…`, `lst:…` | `fig:ch05-storymap` |
+```latex
+\thesislanguage{spanish}   % o english
+```
 
-## Personalización
+Cambia `babel`, índices, "Capítulo"/"Chapter", pies de figura, declaración, agradecimientos,
+escuela/titulación y los títulos de los capítulos. En tus textos usa `\bilingual{español}{inglés}`,
+o texto fijo si solo escribes en un idioma. Para pies de figura/tabla usa
+**`\bicaption{ES}{EN}`**; nunca `\caption{\bilingual{..}{..}}`, que corrompe el `.aux` en la
+segunda compilación (en `lstlisting`, resuelve antes el texto en una macro con `\def`).
 
 ### Escuela y titulación
 
-`\degreepreset{...}` fija escuela (portada + logo de cabecera), titulación y tipo (TFG/TFM), en el idioma de `\thesislanguage{}`:
+`\degreepreset{...}` fija escuela (portada + logo de cabecera), titulación y tipo, en el idioma elegido:
 
 | Preset | Titulación | Escuela | Tipo |
 |---|---|---|---|
 | `it` (por defecto) | Grado en Ingeniería Informática en Tecnologías de la Información | EPI Gijón | TFG |
 | `datos` | Grado en Ciencia e Ingeniería de Datos | EPI Gijón | TFG |
 | `master` | Máster en Ingeniería Informática | EPI Gijón | TFM |
-| `software` | Grado en Ingeniería Informática del Software | Escuela de Ingeniería Informática | TFG |
+| `software` | Grado en Ingeniería Informática del Software | EII | TFG |
 
-Para una titulación no listada, o para cambiar una sola pieza, llama a estos comandos después del preset (o en su lugar):
-
-```latex
-\school{...}  \schoollogo{...}  \degree{...}  \thesistype{...}  \thesistypeabbrev{...}
-```
-
+Para otra titulación, o para cambiar una sola pieza, llama después del preset a:
+`\school{}` `\schoollogo{}` `\degree{}` `\thesistype{}` `\thesistypeabbrev{}`.
 `\schoolpreset{epigijon|eii}` fija solo escuela + logo.
-Algunas secciones solo aparecen en las memorias de la EII (por ahora, *OBS y
-PBS* en el capítulo de planificación): salen con `\degreepreset{software}` o
-`\schoolpreset{eii}` y se ocultan en el resto. Para tu propio contenido solo-EII,
-envuélvelo en `\eiionly{...}`; con una escuela puesta a mano, usa `\schooleiitrue`. El nombre del PDF usa
-la escuela del último preset de `main.tex` (o `epigijon` si no hay).
+
+Algunas secciones solo salen en memorias de la EII (por ahora, *OBS y PBS* en el capítulo de
+planificación): aparecen con `\degreepreset{software}` o `\schoolpreset{eii}`. Para tu propio
+contenido solo-EII, envuélvelo en `\eiionly{...}` (con escuela puesta a mano, `\schooleiitrue`).
 
 ### Autor y tutores
 
@@ -225,11 +214,11 @@ la escuela del último preset de `main.tex` (o `epigijon` si no hay).
 \author{Nombre Apellido1 Apellido2}
 \tutor{D. Cristian Augusto}               % uno por tutor académico
 \companytutor{D./Dña. Nombre Apellido}    % solo en empresa
-\companylogo{img/logos/logo_empresa.png}  % logo de los tutores de empresa
-                                          % y de la cabecera (sustituye al de UNIOVI)
+\companylogo{img/logos/logo_empresa.png}  % logo de los tutores de empresa y de la
+                                          % cabecera (sustituye al de UNIOVI)
 ```
 
-Cada tutor sale en su línea, con el logo de su institución. Sin `\companylogo`, esa columna queda en blanco.
+Cada tutor sale en su línea con el logo de su institución.
 
 ### Comentarios de revisión y TODOs
 
@@ -238,69 +227,60 @@ Cada tutor sale en su línea, con el logo de su institución. Sin `\companylogo`
 \tutortwo{...}   \student{...}  % 2.º tutor (azul) / autor/a (naranja)
 ```
 
-Aparecen como símbolo de color en el margen + nota al pie. Están ocultos
-salvo que `main.tex` cargue
-`\usepackage[showcomments,showtodos]{extracommands}`: quita las opciones para
-la copia de entrega (las llamadas pueden quedarse). `\step{n}` pone un número
-en un círculo (pasos de un manual).
+Salen como símbolo en el margen + nota al pie, solo si `main.tex` carga
+`\usepackage[showcomments,showtodos]{extracommands}`. Para entregar, quita las opciones (las
+llamadas pueden quedarse). `\step{n}` pone un número en un círculo (pasos de un manual).
 
-### Fichas ("sheets")
+### Cajas, fichas, código, bibliografía y tablas
 
 ```latex
-% sheets/mi_ficha.tex, luego \input{sheets/mi_ficha} en el capítulo
-\begin{sheet}{Título}
+\begin{note} Texto destacado. \end{note}                 % caja de nota
+
+\begin{sheet}{Título}                                   % ficha; ejemplo: sheets/ch03_risk_sheet_example.tex
   \sheetfield{Campo}{Valor}
 \end{sheet}
-```
 
-Ejemplo: `sheets/ch03_risk_sheet_example.tex`.
-
-### Código en fichero aparte
-
-```latex
 \lstinputlisting[language=Java, caption={Mi fragmento}, label={lst:mi-codigo}]{snippets/MiFichero.java}
 ```
 
-### Bibliografía (IEEE)
+- **Bibliografía**: añade entradas a `bibliography.bib` y cita con `\cite{clave}`; el listado sale de
+  `\printbibliography` (en `ch10`). Tras cambiar citas, ejecuta `biber main`.
+- **Tablas**: `booktabs` (`\toprule`, `\midrule`, `\bottomrule`); `\tableheaderfont` antes de la primera
+  celda pone la cabecera en negrita teal oscuro.
 
-Añade entradas a `bibliography.bib` y cita con `\cite{clave}`. El listado se
-genera con `\printbibliography` (ya en `ch10`). Tras cambiar citas, ejecuta `biber main`.
+### Convención de nombres
 
-### Tablas
+`chXX` = número del capítulo; `YY` = número de la figura dentro del capítulo.
 
-`booktabs` (`\toprule`, `\midrule`, `\bottomrule`); `\tableheaderfont` antes de la primera celda da la cabecera en negrita teal oscuro:
+| Qué | Patrón | Ejemplo |
+|---|---|---|
+| Figura | `img/diagrams/chXX_figYY_<nombre>.tex` | `ch03_fig06_burndown.tex` |
+| Auxiliar compartido | `chXX_<nombre>.tex` | `ch03_gantt_palette.tex` |
+| Tabla / ficha | `sheets/chXX_<nombre>.tex` | `sheets/ch03_budget_initial.tex` |
+| Etiqueta | `fig:chXX-<nombre>`, `tab:…`, `lst:…` | `fig:ch05-storymap` |
 
-```latex
-\toprule
-\tableheaderfont Columna A & Columna B \\
-\midrule
-```
+### Colores de figuras
 
-### Idioma
-
-```latex
-\thesislanguage{spanish}   % o english
-```
-
-Cambia `babel`, índices, "Capítulo"/"Chapter", pies de figura, declaración,
-agradecimientos, escuela/titulación y los títulos de `chapters/*.tex`. En tus
-capítulos usa `\bilingual{español}{inglés}`, o texto fijo si solo escribes en un idioma.
-
-> **No uses `\bilingual` dentro de `\caption{...}`**: corrompe el `.aux` en la
-> segunda compilación. Envuelve el `\caption` entero en
-> `\ifthesisenglish ... \else ... \fi` (en `lstlisting`, resuélvelo antes en
-> una macro con `\def`). Los capítulos de ejemplo muestran el patrón.
+Toda figura nueva usa paletas [fishualize](https://github.com/nschiett/fishualize), nunca colores
+inventados. Paleta por defecto: `Hypsypops_rubicundus`; las 175 están en `.claude/palettes/` y la
+guía de uso en [`CLAUDE.md`](CLAUDE.md).
 
 ---
 
-## Problemas frecuentes
+## 6. Solución de problemas
 
 | Síntoma | Causa y solución |
 |---|---|
-| Error de `fontspec` / "XeTeX required" | Compilas con `pdflatex`. Cambia el compilador a **XeLaTeX** |
-| Citas como `[?]` o bibliografía vacía | Falta ejecutar `biber main` y dos pasadas más de XeLaTeX |
-| Fallo por `.aux` corrupto tras añadir una figura | Usaste `\bilingual` dentro de `\caption` (ver [Conmutador de idioma](#conmutador-de-idioma)); borra los `.aux` y corrige |
-| El PDF sale con Carlito en vez de Aptos | Normal si no tienes Microsoft 365 ([Overleaf](#overleaf)) |
+| Error de `fontspec` / "XeTeX required" | Compilas con `pdflatex`. Usa **XeLaTeX** |
+| Citas como `[?]` o bibliografía vacía | Falta `biber main` y dos pasadas más de XeLaTeX (`make`) |
+| `.aux` corrupto tras añadir una figura | Usaste `\bilingual` dentro de `\caption`: usa `\bicaption`, borra los auxiliares (`make clean`) |
+| Sale Carlito en vez de Aptos | Normal si no tienes Microsoft 365 (ni en Overleaf) |
 | `Unable to load picture or PDF file` | Ruta incorrecta en `\companylogo{}`/`\schoollogo{}` |
-| Aparecen símbolos y notas de colores en el PDF | Quita `[showcomments,showtodos]` de `extracommands` |
+| Símbolos y notas de colores en el PDF | Quita `[showcomments,showtodos]` de `extracommands` |
 | El workflow no publica la release | Activa *Read and write permissions* en *Settings → Actions → General* |
+
+---
+
+<p align="center">
+  <a href="https://giis.uniovi.es/"><img src="img/giis-footer.svg" alt="GIIS - Software Engineering Research Group, University of Oviedo" height="28"/></a>
+</p>

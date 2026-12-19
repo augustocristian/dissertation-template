@@ -189,3 +189,9 @@ palette order.
 | `Zapteryx_brevirostris` | ![Zapteryx_brevirostris](swatches/Zapteryx_brevirostris.svg) | `#f2dfbb` `#bf9969` `#734c29` `#402718` `#ccb48f` |
 | `Zebrasoma_velifer` | ![Zebrasoma_velifer](swatches/Zebrasoma_velifer.svg) | `#283f99` `#cfc9c8` `#f1eb58` `#aa812d` `#442316` |
 | `Zebrasoma_xanthurum` | ![Zebrasoma_xanthurum](swatches/Zebrasoma_xanthurum.svg) | `#fce500` `#4f7bff` `#1243e4` `#7763e8` `#252c50` |
+
+---
+
+<p align="center">
+  <a href="https://giis.uniovi.es/"><img src="../../img/giis-footer.svg" alt="GIIS - Software Engineering Research Group, University of Oviedo" height="28"/></a>
+</p>
