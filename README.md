@@ -212,7 +212,11 @@ Para una titulación no listada, o para cambiar una sola pieza, llama a estos co
 \school{...}  \schoollogo{...}  \degree{...}  \thesistype{...}  \thesistypeabbrev{...}
 ```
 
-`\schoolpreset{epigijon|eii}` fija solo escuela + logo. El nombre del PDF usa
+`\schoolpreset{epigijon|eii}` fija solo escuela + logo.
+Algunas secciones solo aparecen en las memorias de la EII (por ahora, *OBS y
+PBS* en el capítulo de planificación): salen con `\degreepreset{software}` o
+`\schoolpreset{eii}` y se ocultan en el resto. Para tu propio contenido solo-EII,
+envuélvelo en `\eiionly{...}`; con una escuela puesta a mano, usa `\schooleiitrue`. El nombre del PDF usa
 la escuela del último preset de `main.tex` (o `epigijon` si no hay).
 
 ### Autor y tutores

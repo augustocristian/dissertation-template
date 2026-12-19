@@ -270,6 +270,12 @@ preset into `\AtBeginDocument`.
 - A logo filename mismatch fails at `\includegraphics` time ("Unable to
   load picture or PDF file"), not at the preset call — easy to miss until
   someone compiles with that preset (`logoeii.pdf` was once `logo-eii.pdf`).
+- `\ifschooleii` / `\eiionly{...}`: `\schoolpreset{eii}` (so also
+  `\degreepreset{software}`) sets the flag, every other preset clears it. Content
+  only an EII thesis needs (currently the OBS/PBS subsection of the planning
+  chapter) is wrapped in `\eiionly{...}` and is absent from the PDF otherwise.
+  For a hand-set school call `\schooleiitrue`. Add new EII-only sections the
+  same way.
 - Deliberately not a rigid enum: `\school`/`\schoollogo`/`\degree`/
   `\thesistype`/`\thesistypeabbrev` stay independently callable (like
   `\companylogo`/`\companytutor`), so unlisted schools/degrees are easy to

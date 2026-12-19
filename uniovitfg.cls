@@ -265,8 +265,15 @@
 % \school{}/\schoollogo{}/\degree{} again afterward to override just one
 % of the three (e.g. a different degree at the same school), or ignore
 % this entirely and call all three by hand for a school not listed here.
+% \ifschooleii is true only for the EII (Escuela de Ingeniería Informática):
+% \schoolpreset{eii} / \degreepreset{software} switch it on, every other
+% preset switches it off. Sections that only an EII thesis needs (e.g. OBS and
+% PBS) go inside \eiionly{...}; for a hand-set school call \schooleiitrue.
+\newif\ifschooleii
+\newcommand{\eiionly}[1]{\ifschooleii #1\fi}
 \newcommand{\schoolpreset}[1]{%
   \ifstrequal{#1}{epigijon}{%
+    \schooleiifalse
     \school{Escuela Politécnica de Ingeniería de Gijón}%
     \schoollogo{img/logos/logoepigijon.pdf}%
     \ifthesisenglish
@@ -276,6 +283,7 @@
     \fi
   }{%
   \ifstrequal{#1}{eii}{%
+    \schooleiitrue
     \school{Escuela de Ingeniería Informática}%
     \schoollogo{img/logos/logoeii.pdf}%
     \ifthesisenglish
