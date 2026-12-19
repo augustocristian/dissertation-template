@@ -192,31 +192,35 @@
   el trabajo pendiente al final de cada semana: cuanto más cerca esté la línea
   real de la ideal, mejor se está cumpliendo la planificación (datos de
   ejemplo inventados).
-
-  Este gráfico \textbf{se puede obtener dinámicamente del proyecto, a partir
-  de los \emph{issues} de GitHub}, siempre que se usen correctamente los
-  \emph{milestones} y se cierren los \emph{issues} al terminar cada tarea:
-  cada \emph{milestone} es un sprint, el trabajo total es la suma de las
-  estimaciones de sus \emph{issues}, y el trabajo pendiente de cada día se
-  calcula restando el de los \emph{issues} cerrados hasta esa fecha. La línea
-  ideal une el total con cero al final del sprint, y la real se obtiene de las
-  fechas de cierre. Así el \emph{burndown} se actualiza solo, sin
-  mantenerlo a mano.
 }{%
   In addition, the burndown chart in Figure~\ref{fig:ch02-burndown} shows the work
   remaining at the end of each week: the closer the actual line stays to the
   ideal one, the better the project keeps up with the plan (made-up example
   data).
-
-  This chart \textbf{can be obtained dynamically from the project, using the
-  GitHub issues}, provided milestones are used correctly and issues are closed
-  when each task is finished: every milestone is a sprint, the total work is
-  the sum of the estimates of its issues, and the work remaining on each day
-  is computed by subtracting that of the issues closed up to that date. The
-  ideal line joins the total with zero at the end of the sprint, and the actual
-  one comes from the closing dates. This way the burndown updates itself,
-  without maintaining it by hand.
 }
+
+\begin{note}
+  \bilingual{%
+    Este gráfico \textbf{se puede obtener dinámicamente del proyecto, a
+    partir de los \emph{issues} de GitHub}, siempre que se usen correctamente
+    los \emph{milestones} y se cierren los \emph{issues} al terminar cada
+    tarea: cada \emph{milestone} es un sprint, el trabajo total es la suma de
+    las estimaciones de sus \emph{issues}, y el trabajo pendiente de cada día
+    se calcula restando el de los \emph{issues} cerrados hasta esa fecha. La
+    línea ideal une el total con cero al final del sprint, y la real se
+    obtiene de las fechas de cierre. Así el \emph{burndown} se actualiza solo,
+    sin mantenerlo a mano.
+  }{%
+    This chart \textbf{can be obtained dynamically from the project, using
+    the GitHub issues}, provided milestones are used correctly and issues are
+    closed when each task is finished: every milestone is a sprint, the total
+    work is the sum of the estimates of its issues, and the work remaining on
+    each day is computed by subtracting that of the issues closed up to that
+    date. The ideal line joins the total with zero at the end of the sprint,
+    and the actual one comes from the closing dates. This way the burndown
+    updates itself, without maintaining it by hand.
+  }
+\end{note}
 
 \begin{figure}[htbp]
   \centering

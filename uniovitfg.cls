@@ -612,6 +612,21 @@
 \newcommand{\sheetfield}[2]{#1 & #2 \\ \hline}
 
 %% ---------------------------------------------------------------------------
+%% Note box (clarifications / asides): very light teal background with a thick
+%% teal rule on the left, same look as the `giisnota` box of the GIITIN-TEW
+%% templates. Use \begin{note} ... \end{note} around one or more paragraphs.
+%% ---------------------------------------------------------------------------
+\RequirePackage{tcolorbox}
+\tcbuselibrary{skins,breakable}
+\newtcolorbox{note}{%
+  enhanced, breakable, sharp corners,
+  colback=uoTeal!6, colframe=uoTeal!6, boxrule=0pt,
+  borderline west={2.2pt}{0pt}{uoTeal},
+  boxsep=1mm, left=3mm, right=2mm, top=1.2mm, bottom=1.2mm,
+  beforeafter skip balanced=0.45\baselineskip
+}
+
+%% ---------------------------------------------------------------------------
 %% Page-number reset at the start of the main body.
 %% In the Word template, the cover and the preliminary pages consume
 %% "hidden" page numbers, and the numbering restarts at page 1 right
