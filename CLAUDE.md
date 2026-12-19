@@ -33,14 +33,16 @@ history**. For design questions this file doesn't answer, rely on the
 
 Two ways, both documented in `README.md`:
 
-1. **Dev Container (default)**: `.devcontainer/devcontainer.json` uses the
-   same `texlive/texlive:latest-full` image as CI and bundles the LaTeX
-   Workshop recipe (xelatex → biber → xelatex ×2) in its VSCode settings.
-   The image is pinned by digest, and the workflow's `container.image`
-   must carry the same digest. Actions are pinned to commit SHAs with a
-   `# vX.Y.Z` comment, runners to `ubuntu-24.04`. To bump the TeX Live image:
-   take the new `latest-full` digest from Docker Hub, update both files,
-   and verify with a clean rebuild.
+1. **Dev Container (default)**: `.devcontainer/devcontainer.json` defines the
+   `texlive/texlive:latest-full` image and bundles the LaTeX Workshop recipe
+   (xelatex → biber → xelatex ×2) in its VSCode settings. CI builds in that
+   very same Dev Container (via `devcontainers/ci`), so `devcontainer.json`
+   is the **single source of truth** for the environment — there is no
+   second image reference in the workflow. The image is pinned by digest.
+   Actions are pinned to commit SHAs with a `# vX.Y.Z` comment, runners to
+   `ubuntu-24.04`. To bump the TeX Live image: take the new `latest-full`
+   digest from Docker Hub, update `devcontainer.json` only, and verify with
+   a clean rebuild.
 2. **Local install (opt-in)**: no `.vscode/settings.json` is committed; the
    README tells the user to create it (recipe snippet) if they can't use Docker.
 
@@ -74,8 +76,8 @@ the right-ragged chapter titles are expected and cosmetic.
 `.github/workflows/build-thesis.yml` does one thing — compile the thesis
 and make the PDF available. No lint job, no log artifacts.
 
-- **`build` job** (every push + manual dispatch, `texlive/texlive:latest-full`
-  container): runs the clean-rebuild sequence above, fails on any `^! `
+- **`build` job** (every push + manual dispatch; runs inside the repo's Dev
+  Container through `devcontainers/ci`, `push: never`): runs the clean-rebuild sequence above, fails on any `^! `
   error or undefined reference/citation, names the PDF, uploads it as the
   `thesis-pdf` artifact (30 days).
 - **`publish` job** (only on the default branch; other branches get **no

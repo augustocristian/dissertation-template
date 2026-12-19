@@ -20,27 +20,27 @@ jobs:
   build:
     name: Compile thesis PDF (XeLaTeX + biber)
     runs-on: ubuntu-24.04
-    container:
-      # Pinned by digest (latest-full as of 2026-12-13). Keep in sync with
-      # .devcontainer/devcontainer.json.
-      image: texlive/texlive:latest-full@sha256:4817e449593b3a0ae547200910a337721633926d5dbcd3116ec718e3be1f988d
     outputs:
       pdf_name: ${{ steps.name.outputs.pdf_name }}
     steps:
-      - name: Install git (for actions/checkout)
-        run: apt-get update && apt-get install -y --no-install-recommends git
-
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
-      - name: Compile with XeLaTeX + biber
-        # Mirrors the "known-good full rebuild" sequence documented in CLAUDE.md.
-        run: |
-          rm -f main.aux main.bcf main.bbl main.blg main.log main.toc main.lof main.lot main.lol main.out main.run.xml main.synctex.gz
-          xelatex -interaction=nonstopmode -halt-on-error main.tex
-          biber main
-          xelatex -interaction=nonstopmode -halt-on-error main.tex
-          xelatex -interaction=nonstopmode -halt-on-error main.tex
+      # Builds inside the exact Dev Container defined in
+      # .devcontainer/devcontainer.json (image pinned there by digest), so CI
+      # and local VSCode use the same environment from a single source of truth.
+      - name: Compile with XeLaTeX + biber (in the Dev Container)
+        uses: devcontainers/ci@513af61f4de4f75d37e4438f184ba4358f0fc1ca # v0.3.1900000450
+        with:
+          push: never
+          # Mirrors the "known-good full rebuild" sequence documented in CLAUDE.md.
+          runCmd: |
+            set -e
+            rm -f main.aux main.bcf main.bbl main.blg main.log main.toc main.lof main.lot main.lol main.out main.run.xml main.synctex.gz
+            xelatex -interaction=nonstopmode -halt-on-error main.tex
+            biber main
+            xelatex -interaction=nonstopmode -halt-on-error main.tex
+            xelatex -interaction=nonstopmode -halt-on-error main.tex
 
       - name: Check main.log for errors and unresolved references
         run: |

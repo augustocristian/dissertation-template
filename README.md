@@ -67,8 +67,9 @@ xelatex main.tex && biber main && xelatex main.tex && xelatex main.tex
 
 ### Opción 1: Dev Container (por defecto)
 
-Es la misma imagen (`texlive/texlive:latest-full`, fijada por digest) que usa
-GitHub Actions, así que el PDF local y el de CI coinciden. No instalas LaTeX.
+GitHub Actions compila dentro de este mismo Dev Container (`devcontainer.json`
+es la única fuente de verdad: imagen `texlive/texlive:latest-full` fijada por
+digest), así que el PDF local y el de CI coinciden. No instalas LaTeX.
 
 1. Instala [Docker](https://docs.docker.com/get-docker/) y [VSCode](https://code.visualstudio.com/) con la extensión
    [Dev Containers](https://marketplace.visualstudio.com/items?itemName=ms-vscode-remote.remote-containers).
