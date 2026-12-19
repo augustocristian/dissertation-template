@@ -19,46 +19,34 @@ env:
 jobs:
   build:
     name: Compile thesis PDF (XeLaTeX + biber)
-    runs-on: ubuntu-latest
-    container:
-      image: texlive/texlive:latest-full
+    runs-on: ubuntu-24.04
     outputs:
       pdf_name: ${{ steps.name.outputs.pdf_name }}
     steps:
-      - name: Install git (for actions/checkout)
-        run: apt-get update && apt-get install -y --no-install-recommends git
-
       - name: Checkout
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
-      - name: Compile with XeLaTeX + biber
-        # Mirrors the "known-good full rebuild" sequence documented in CLAUDE.md.
-        run: |
-          rm -f main.aux main.bcf main.bbl main.blg main.log main.toc main.lof main.lot main.lol main.out main.run.xml main.synctex.gz
-          xelatex -interaction=nonstopmode -halt-on-error main.tex
-          biber main
-          xelatex -interaction=nonstopmode -halt-on-error main.tex
-          xelatex -interaction=nonstopmode -halt-on-error main.tex
-
-      - name: Check main.log for errors and unresolved references
-        run: |
-          if grep -n '^! ' main.log; then
-            echo "::error::main.log contains LaTeX errors (see above)."
-            exit 1
-          fi
-          if grep -qE "LaTeX Warning: (Reference|Citation) .* undefined" main.log; then
-            echo "::error::Undefined references/citations remain after 3 compile passes:"
-            grep -E "LaTeX Warning: (Reference|Citation) .* undefined" main.log
-            exit 1
-          fi
+      # Builds inside the exact Dev Container defined in
+      # .devcontainer/devcontainer.json (image pinned there by digest), so CI
+      # and local VSCode use the same environment from a single source of truth.
+      - name: Compile with XeLaTeX + biber (in the Dev Container)
+        uses: devcontainers/ci@513af61f4de4f75d37e4438f184ba4358f0fc1ca # v0.3.1900000450
+        with:
+          push: never
+          # `make rebuild` = clean + xelatex/biber/xelatex x2 + check (fails on
+          # LaTeX errors and undefined references); see the Makefile.
+          runCmd: |
+            make rebuild
+            # The container runs as root: make the files usable by later host steps.
+            chmod -R a+rwX .
 
       - name: Name the PDF
         id: name
         # {year}-{school}-{TFG|TFM}-{SurnameName}-{branch}-{commitid}.pdf
         # Year/school/type/author come from main.tex (see the script header).
         env:
-          BRANCH: ${{ github.head_ref || github.ref_name }}
-          COMMIT: ${{ github.event.pull_request.head.sha || github.sha }}
+          BRANCH: ${{ github.ref_name }}
+          COMMIT: ${{ github.sha }}
         run: |
           name=$(bash .github/scripts/pdf-name.sh main.tex)
           cp main.pdf "$name"
@@ -67,7 +55,7 @@ jobs:
 
       - name: Upload PDF
         id: upload
-        uses: actions/upload-artifact@v7
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: thesis-pdf
           path: ${{ steps.name.outputs.pdf_name }}
@@ -85,7 +73,7 @@ jobs:
     name: Publish latest PDF release
     needs: build
     if: github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     permissions:
       contents: write
     concurrency:
@@ -93,7 +81,7 @@ jobs:
       cancel-in-progress: false
     steps:
       - name: Download PDF
-        uses: actions/download-artifact@v8
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           name: thesis-pdf
 

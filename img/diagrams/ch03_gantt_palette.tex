@@ -1,0 +1,43 @@
+% Shared by every figure of chapters 3 and 5 (safe to \input more than once:
+% only \definecolor/\colorlet/\def). IRON RULE (CLAUDE.md): every figure takes
+% its colours from fishualize (https://github.com/nschiett/fishualize,
+% .claude/palettes/fishcolors.csv). Two fishualize palettes are used:
+%   - `Stegastes_variabilis` (fish1-fish5): Gantts, story map, burndown ideal line.
+%   - `Bodianus_pulchellus` (bodianus1-5): planned-vs-actual charts.
+% To change a palette, edit its HTML codes (and the sprintN-text colours if the
+% new colours are light/dark); the semantic names below follow automatically.
+\definecolor{fish1}{HTML}{4F22F2}
+\definecolor{fish2}{HTML}{173761}
+\definecolor{fish3}{HTML}{F8BB19}
+\definecolor{fish4}{HTML}{CAAF01}
+\definecolor{fish5}{HTML}{4A57AA}
+% Second fishualize palette, `Bodianus_pulchellus`, for the planned-vs-actual
+% charts (deviation bars, burndown): planned = light blue, actual = red.
+% (Stegastes_variabilis has no red, which the burndown's actual line needs.)
+\definecolor{bodianus1}{HTML}{DE0502}
+\definecolor{bodianus2}{HTML}{D44D78}
+\definecolor{bodianus3}{HTML}{C190B2}
+\definecolor{bodianus4}{HTML}{78BBDC}
+\definecolor{bodianus5}{HTML}{FDF50A}
+\colorlet{planned}{bodianus4}
+\colorlet{actual}{bodianus1}
+% One colour per sprint, shared by the overview and the per-sprint Gantts so a
+% sprint keeps its colour across figures. Categories take the palette in order.
+\colorlet{sprint1}{fish1}
+\colorlet{sprint2}{fish2}
+\colorlet{sprint3}{fish3}
+% Text drawn ON a sprint's bar: white on the dark colours, black on the light
+% one. Labels outside the bars (hours, dates) are always black.
+\colorlet{sprint1-text}{white}
+\colorlet{sprint2-text}{white}
+\colorlet{sprint3-text}{black}
+% Semantic names used by the figures (one place to retarget them).
+\colorlet{epic}{fish5}        % story-map epic headers
+\colorlet{epic-text}{white}   % text on an epic header
+\colorlet{ideal}{fish2}       % burndown ideal line
+\colorlet{milestone}{fish2}   % milestone diamond in the overview Gantt
+% Sprint list, defined once: sprint/first week/last week (same numbers as the
+% sprint table in the chapter). Used by the overview Gantt and the burndown;
+% keep in sync with the per-sprint hours in \deviationdata and the sprint Gantts.
+\def\sprintweeks{1/0/2, 2/2/4, 3/4/7}
+\def\sprintids{1,2,3}

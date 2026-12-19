@@ -1,0 +1,9 @@
+% Detailed Gantt of one sprint (example data). Edit the task list (name/first day/
+% last day/hours); the task hours should add up to 30 h, as in \deviationdata
+% (ch03_fig05). Needs ch03_sprint_gantt_macro and ch03_gantt_palette.
+\def\sprinttasks{%
+  {\bilingual{Reunión inicial}{Kick-off meeting}}/1/1/2,
+  {\bilingual{Recopilación de requisitos}{Requirements elicitation}}/2/7/10,
+  {\bilingual{Entrevistas con interesados}{Stakeholder interviews}}/4/9/8,
+  {\bilingual{Especificación de requisitos}{Requirements specification}}/8/14/10}
+\sprintgantt{sprint1}{14}{\bilingual{11 ene 2027}{11 Jan 2027}, \bilingual{18 ene}{18 Jan}}{\sprinttasks}

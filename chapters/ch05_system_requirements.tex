@@ -1,0 +1,129 @@
+\chapter{\bilingual{Requisitos del Sistema}{System Requirements}}
+
+\section{\bilingual{Requisitos Funcionales}{Functional Requirements}}
+
+\subsection{\bilingual{Story mapping}{Story Mapping}}
+
+\bilingual{%
+  La Figura~\ref{fig:ch05-storymap} muestra el \emph{story map} del proyecto:
+  las columnas son las áreas de trabajo (épicas) y las filas, los sprints en
+  los que se entrega cada historia de usuario (datos de ejemplo inventados).
+}{%
+  Figure~\ref{fig:ch05-storymap} shows the story map of the project: the columns
+  are the work areas (epics) and the rows are the sprints in which each user
+  story is delivered (made-up example data).
+}
+
+\begin{note}
+  \bilingual{%
+    Este \emph{story map} \textbf{se puede generar dinámicamente a partir de
+    los \emph{issues} de GitHub}, siempre que se usen correctamente las
+    \emph{labels} y los \emph{milestones}: cada \emph{label} de área de
+    trabajo (p.\,ej. \texttt{area:autenticación}) define una
+    \textbf{columna} y cada \emph{milestone} (un sprint) define una
+    \textbf{fila}; cada \emph{issue} es una tarjeta, situada en la
+    intersección de su \emph{label} y su \emph{milestone}. De este modo el
+    mapa siempre refleja el estado real del proyecto sin redibujarlo a mano.
+  }{%
+    This story map \textbf{can be generated dynamically from the GitHub
+    issues}, provided the \emph{labels} and \emph{milestones} are used
+    correctly: each work-area label (e.g.\ \texttt{area:authentication})
+    defines a \textbf{column} and each milestone (a sprint) defines a
+    \textbf{row}; every issue is a card, placed at the intersection of its
+    label and its milestone. This way the map always reflects the real state
+    of the project without redrawing it by hand.
+  }
+\end{note}
+
+\begin{figure}[htbp]
+  \centering
+  % Colours (sprintN): loaded by the figure file itself.
+  \input{img/diagrams/ch05_fig01_storymap}
+  \bicaption{Story map: sprints (filas) por área de trabajo (columnas)}{Story map: sprints (rows) by work area (columns)}
+  \label{fig:ch05-storymap}
+\end{figure}
+
+\subsection{\bilingual{Historias de usuario}{User Stories}}
+
+\begin{note}
+\bilingual{%
+  Si los \emph{issues} y el \emph{GitHub Project} del repositorio se usan
+  correctamente, las historias de usuario \textbf{no se escriben a mano en
+  este documento: se pueden volcar directamente desde ahí}. Para ello, cada
+  historia debe ser un \emph{issue} con:
+  \begin{itemize}
+    \item un título con el formato \emph{«Como [ROL] quiero [OBJETIVO] para
+      [BENEFICIO]»};
+    \item sus criterios de aceptación en la descripción;
+    \item el \emph{milestone} del sprint en el que se entrega (fila del
+      \emph{story map}) y la \emph{label} del área de trabajo a la que
+      pertenece (columna), que determinan su posición en el mapa
+      (Figura~\ref{fig:ch05-storymap}).
+  \end{itemize}
+  Así, el \emph{story map} y el listado de historias con sus criterios de
+  aceptación salen de la misma fuente y se mantienen coherentes con el estado
+  real del proyecto.
+}{%
+  If the repository's issues and GitHub Project are used correctly, the user
+  stories are \textbf{not written by hand in this document: they can be dumped
+  straight from there}. For this, each story must be an issue with:
+  \begin{itemize}
+    \item a title in the form \emph{``As a [ROLE] I want [GOAL] so that
+      [BENEFIT]''};
+    \item its acceptance criteria in the description;
+    \item the milestone of the sprint in which it is delivered (row of the
+      story map) and the label of the work area it belongs to (column), which
+      determine its position in the map (Figure~\ref{fig:ch05-storymap}).
+  \end{itemize}
+  This way the story map and the list of stories with their acceptance
+  criteria come from the same source and stay consistent with the real state
+  of the project.
+}
+\end{note}
+
+\subsection{\bilingual{Funciones del sistema}{System Functions}}
+
+\bilingual{%
+  Describe aquí las funciones principales que debe ofrecer el sistema.
+}{%
+  Describe here the main functions the system must provide.
+}
+
+\subsection{\bilingual{Modelo de datos del dominio}{Domain Data Model}}
+
+\bilingual{%
+  Describe aquí el modelo conceptual de datos del dominio del problema.
+}{%
+  Describe here the conceptual data model of the problem domain.
+}
+
+\subsection{\bilingual{Interfaz de usuario}{User Interface}}
+
+\bilingual{%
+  Describe aquí los principales requisitos relativos a la interfaz de
+  usuario.
+}{%
+  Describe here the main requirements related to the user interface.
+}
+
+\section{\bilingual{Requisitos no funcionales}{Non-functional Requirements}}
+
+\bilingual{%
+  Describe aquí los requisitos no funcionales (rendimiento, seguridad,
+  usabilidad, mantenibilidad, etc.), por ejemplo siguiendo el modelo de
+  calidad de la norma ISO/IEC 25010~\cite{iso2011quality}.
+}{%
+  Describe here the non-functional requirements (performance, security,
+  usability, maintainability, etc.), for example following the quality
+  model of the ISO/IEC 25010 standard~\cite{iso2011quality}.
+}
+
+\section{\bilingual{Plan de pruebas}{Test Plan}}
+
+\bilingual{%
+  Describe aquí la estrategia de pruebas que se seguirá para validar los
+  requisitos anteriores.
+}{%
+  Describe here the testing strategy that will be followed to validate
+  the requirements above.
+}

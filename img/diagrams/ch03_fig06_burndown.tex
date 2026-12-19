@@ -1,0 +1,43 @@
+% Project burndown chart: work remaining (hours) at the end of each week,
+% actual vs. ideal (straight line from the total to zero).
+% EXAMPLE DATA -- edit \burndowntotal, \burndownweeks and \burndownactual
+% (one (week,remaining h) pair per week, starting at week 0 with the total).
+% 105 h = sum of the planned hours in \deviationdata (ch03_fig05) and of the
+% sprint Gantts (fig02-04): keep in sync. Sprint bands come from \sprintweeks.
+% Needs ch03_gantt_palette (fishualize colours; `planned`/`actual`/`ideal`). Included from
+% chapters/ch03_planning_and_management.tex via \input.
+\def\burndowntotal{105}  % planned hours = remaining at week 0
+\def\burndownweeks{7}    % project length in weeks
+\def\burndownymax{120}   % top of the y axis (multiple of 20)
+\def\burndownactual{(0,105) (1,100) (2,88) (3,82) (4,70) (5,48) (6,22) (7,0)}
+\begin{tikzpicture}[x=1.5cm, y=0.04cm, font=\footnotesize]
+  % Sprint bands (same colours as the Gantts), labelled above the chart.
+  % Sprint/first week/last week come from \sprintweeks (ch03_gantt_palette).
+  \foreach \s/\ws/\we in \sprintweeks {
+    \fill[sprint\s!15] (\ws,0) rectangle (\we,\burndownymax);
+    \fill[sprint\s] (\ws,\burndownymax) rectangle (\we,\burndownymax+9);
+    \node[sprint\s-text, font=\footnotesize\bfseries] at ({(\ws+\we)/2},\burndownymax+4.5) {Sprint \s};
+  }
+  % Grid, axes and labels
+  \foreach \y in {0,20,...,\burndownymax} {
+    \draw[gray!25] (0,\y) -- (\burndownweeks,\y);
+    \node[anchor=east, gray] at (-0.1,\y) {\y};
+  }
+  \foreach \w in {0,...,\burndownweeks} {
+    \draw[gray!25] (\w,0) -- (\w,\burndownymax);
+    \node[anchor=north, gray] at (\w,-2) {\w};
+  }
+  \draw[gray!60] (0,0) -- (\burndownweeks,0);
+  \node[anchor=east, gray] at (-0.45,\burndownymax+4.5) {h};
+  \node[anchor=north] at ({\burndownweeks/2},-12) {\bilingual{Semana}{Week}};
+  % Ideal (dashed) and actual (solid, with markers: distinguishable in B/W)
+  \draw[ideal, very thick, dashed] (0,\burndowntotal) -- (\burndownweeks,0);
+  \draw[actual, very thick, mark=*, mark size=2pt, mark options={solid}]
+    plot coordinates {\burndownactual};
+  % Legend, anchored to the right end of the chart (relative to \burndownweeks)
+  \draw[ideal, very thick, dashed] ({\burndownweeks-3.4},\burndownymax-4) -- ({\burndownweeks-2.9},\burndownymax-4);
+  \node[anchor=west] at ({\burndownweeks-2.85},\burndownymax-4) {\bilingual{Ideal}{Ideal}};
+  \draw[actual, very thick] ({\burndownweeks-1.9},\burndownymax-4) -- ({\burndownweeks-1.4},\burndownymax-4);
+  \fill[actual] ({\burndownweeks-1.65},\burndownymax-4) circle (2pt);
+  \node[anchor=west] at ({\burndownweeks-1.35},\burndownymax-4) {\bilingual{Real}{Actual}};
+\end{tikzpicture}

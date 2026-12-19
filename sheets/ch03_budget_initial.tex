@@ -1,0 +1,115 @@
+%% ============================================================================
+%% Initial budget SKELETON (example data -- replace with your own).
+%% Four packages (human resources, hardware, software, other costs) plus a
+%% summary with overheads, profit and VAT, as in a public-tender budget.
+%% Hours in package 1 add up to the 105 h of the initial planning (Gantts).
+%% Needs sheets/ch03_budget_macros.tex. Included from
+%% chapters/ch03_planning_and_management.tex with \input.
+%% Wrap every \caption in a plain \ifthesisenglish (never \bilingual).
+%% ============================================================================
+% ---- Package 1: human resources ---------------------------------------------
+\begin{table}[htbp]
+  \centering\small\setlength{\tabcolsep}{3pt}
+  \bicaption{Presupuesto, paquete 1: recursos humanos}{Budget, package 1: human resources}
+  \label{tab:ch03-budget-pkg1}
+  \begin{tabularx}{\textwidth}{@{}p{1.3cm}Xp{1.3cm}rrr@{}}
+    \toprule
+    \budgethead{1}
+    \midrule
+    \budgetgroup{1.1}{\bilingual{Mano de obra (análisis, desarrollo y pruebas)}{Labour (analysis, development and testing)}}
+    \budgetlabour{1.1.1}{\bilingual{Horas Jefe de proyecto}{Project manager hours}}{15}{32.00}
+    \budgetlabour{1.1.2}{\bilingual{Horas Analista}{Analyst hours}}{25}{26.00}
+    \budgetlabour{1.1.3}{\bilingual{Horas Desarrollador}{Developer hours}}{55}{22.00}
+    \budgetlabour{1.1.4}{\bilingual{Horas Tester}{Tester hours}}{10}{18.00}
+    \budgettotal{\bilingual{PAQUETE 1}{PACKAGE 1}}
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+% ---- Package 2: hardware ----------------------------------------------------
+\begin{table}[htbp]
+  \centering\small\setlength{\tabcolsep}{3pt}
+  \bicaption{Presupuesto, paquete 2: hardware}{Budget, package 2: hardware}
+  \label{tab:ch03-budget-pkg2}
+  \begin{tabularx}{\textwidth}{@{}p{1.3cm}Xp{1.3cm}rrr@{}}
+    \toprule
+    \budgethead{2}
+    \midrule
+    \budgetgroup{2.1}{\bilingual{Equipo de desarrollo}{Development equipment}}
+    \budgetrow{2.1.1}{\bilingual{Portátil de desarrollo}{Development laptop}}{U}{1}{1200.00}
+    \budgetrow{2.1.2}{\bilingual{Monitor externo}{External monitor}}{U}{1}{250.00}
+    \budgetgroup{2.2}{\bilingual{Periféricos}{Peripherals}}
+    \budgetrow{2.2.1}{\bilingual{Teclado y ratón}{Keyboard and mouse}}{U}{1}{60.00}
+    \budgettotal{\bilingual{PAQUETE 2}{PACKAGE 2}}
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+% ---- Package 3: software ----------------------------------------------------
+\begin{table}[htbp]
+  \centering\small\setlength{\tabcolsep}{3pt}
+  \bicaption{Presupuesto, paquete 3: software}{Budget, package 3: software}
+  \label{tab:ch03-budget-pkg3}
+  \begin{tabularx}{\textwidth}{@{}p{1.3cm}Xp{1.3cm}rrr@{}}
+    \toprule
+    \budgethead{3}
+    \midrule
+    \budgetgroup{3.1}{\bilingual{Licencias}{Licenses}}
+    \budgetrow{3.1.1}{\bilingual{Licencia del entorno de desarrollo}{Development environment license}}{U}{1}{199.00}
+    \budgetrow{3.1.2}{\bilingual{Herramienta de modelado}{Modelling tool}}{U}{1}{150.00}
+    \budgetgroup{3.2}{\bilingual{Servicios en la nube}{Cloud services}}
+    \budgetrow{3.2.1}{\bilingual{Alojamiento del prototipo}{Prototype hosting}}{\bilingual{meses}{months}}{3}{25.00}
+    \budgettotal{\bilingual{PAQUETE 3}{PACKAGE 3}}
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+% ---- Package 4: other costs -------------------------------------------------
+\begin{table}[htbp]
+  \centering\small\setlength{\tabcolsep}{3pt}
+  \bicaption{Presupuesto, paquete 4: otros gastos}{Budget, package 4: other costs}
+  \label{tab:ch03-budget-pkg4}
+  \begin{tabularx}{\textwidth}{@{}p{1.3cm}Xp{1.3cm}rrr@{}}
+    \toprule
+    \budgethead{4}
+    \midrule
+    \budgetgroup{4.1}{\bilingual{Gastos varios}{Miscellaneous}}
+    \budgetrow{4.1.1}{\bilingual{Material de oficina}{Office supplies}}{U}{1}{40.00}
+    \budgetrow{4.1.2}{\bilingual{Desplazamientos a reuniones}{Travel to meetings}}{\bilingual{viajes}{trips}}{6}{12.00}
+    \budgettotal{\bilingual{PAQUETE 4}{PACKAGE 4}}
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+% ---- Summary: packages, overheads, profit and VAT ---------------------------
+% Rates (\budgetrateoh, \budgetrateprofit, \budgetratevat) are defined in
+% ch03_budget_macros.tex; the row labels below print the same values.
+\edef\budgetpem{\fpeval{round(\budgetpkgval{1}+\budgetpkgval{2}+\budgetpkgval{3}+\budgetpkgval{4},2)}}
+\edef\budgetgg{\fpeval{round(\budgetrateoh*\budgetpem,2)}}
+\edef\budgetbi{\fpeval{round(\budgetrateprofit*\budgetpem,2)}}
+\edef\budgetsub{\fpeval{round(\budgetpem+\budgetgg+\budgetbi,2)}}
+\edef\budgetiva{\fpeval{round(\budgetratevat*\budgetsub,2)}}
+\edef\budgetgrand{\fpeval{round(\budgetsub+\budgetiva,2)}}
+\begin{table}[htbp]
+  \centering\small\setlength{\tabcolsep}{4pt}
+  \bicaption{Presupuesto inicial: resumen}{Initial budget: summary}
+  \label{tab:ch03-budget-initial-summary}
+  \begin{tabularx}{\textwidth}{@{}Xr@{}}
+    \toprule
+    \rowcolor{uoTeal}{\color{white}\bfseries\bilingual{Paquetes}{Packages}} & \\
+    \midrule
+    \textbf{\budgetpkgname{1}} & \budgetmoney{\budgetpkgval{1}} \\
+    \textbf{\budgetpkgname{2}} & \budgetmoney{\budgetpkgval{2}} \\
+    \textbf{\budgetpkgname{3}} & \budgetmoney{\budgetpkgval{3}} \\
+    \textbf{\budgetpkgname{4}} & \budgetmoney{\budgetpkgval{4}} \\
+    \midrule
+    \rowcolor{uoTeal!12}\textbf{\bilingual{Total paquetes (PEM)}{Total packages (PEM)}} & \textbf{\budgetmoney{\budgetpem}} \\
+    \bilingual{Gastos generales (\budgetpct{\budgetrateoh} PEM)}{Overheads (\budgetpct{\budgetrateoh} PEM)} & \budgetmoney{\budgetgg} \\
+    \bilingual{Beneficio industrial (\budgetpct{\budgetrateprofit} PEM)}{Industrial profit (\budgetpct{\budgetrateprofit} PEM)} & \budgetmoney{\budgetbi} \\
+    \rowcolor{uoTeal!12}\textbf{Total} & \textbf{\budgetmoney{\budgetsub}} \\
+    \bilingual{IVA (\budgetpct{\budgetratevat})}{VAT (\budgetpct{\budgetratevat})} & \budgetmoney{\budgetiva} \\
+    \midrule
+    \rowcolor{uoTeal!25}\textbf{\bilingual{Total presupuesto}{Total budget}} & \textbf{\budgetmoney{\budgetgrand}} \\
+    \bottomrule
+  \end{tabularx}
+\end{table}

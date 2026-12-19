@@ -1,0 +1,279 @@
+\chapter{\bilingual{Planificación y Gestión}{Planning and Management}}
+
+\section{\bilingual{Planificación del Proyecto}{Project Planning}}
+
+\subsection{\bilingual{Identificación de los interesados}{Stakeholder Identification}}
+
+\bilingual{%
+  Describe aquí a los interesados (\emph{stakeholders}) del proyecto:
+  quiénes son, qué papel desempeñan y qué expectativas tienen.
+}{%
+  Describe here the project's stakeholders: who they are, what role they
+  play and what expectations they have.
+}
+
+% OBS/PBS are only required in EII (software) theses: \eiionly drops them
+% from the PDF unless \degreepreset{software} / \schoolpreset{eii} is active.
+\eiionly{%
+\subsection{OBS \bilingual{y}{and} PBS}
+
+\bilingual{%
+  Estructura organizativa (OBS) y estructura de descomposición del
+  producto (PBS) del proyecto.
+}{%
+  Organizational breakdown structure (OBS) and product breakdown
+  structure (PBS) of the project.
+}
+}
+
+\subsection{\bilingual{Planificación inicial. WBS}{Initial Planning. WBS}}
+
+\bilingual{%
+  Estructura de descomposición del trabajo (WBS) y planificación temporal
+  inicial, siguiendo las prácticas habituales de gestión de proyectos
+  software~\cite{sommerville2016software}.
+}{%
+  Work breakdown structure (WBS) and initial time planning, following
+  standard software project management practices~\cite{sommerville2016software}.
+}
+
+\begin{table}[htbp]
+  \centering
+  % NOTE: never use \bilingual inside \caption (it corrupts the .aux on the
+  % second pass); \bicaption{ES}{EN} (defined in uniovitfg.cls) picks the
+  % whole caption instead.
+  \bicaption{Planificación inicial: Sprints}{Initial planning: Sprints}
+  \label{tab:ch03-initial-planning}
+  \begin{tabular}{@{}lll@{}}
+    \toprule
+    \tableheaderfont Sprint & \bilingual{Duración}{Duration} & \bilingual{Objetivo principal}{Main goal} \\ %chktex 1
+    \midrule
+    Sprint 1 & \bilingual{2 semanas}{2 weeks} & \bilingual{Análisis de requisitos}{Requirements analysis} \\
+    Sprint 2 & \bilingual{2 semanas}{2 weeks} & \bilingual{Diseño de la arquitectura}{Architecture design} \\
+    Sprint 3 & \bilingual{3 semanas}{3 weeks} & \bilingual{Implementación del núcleo}{Core implementation} \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+% fishualize colours (one per sprint) shared by the three Gantt charts below
+\input{img/diagrams/ch03_gantt_palette}
+
+\begin{figure}[htbp]
+  \centering
+  \input{img/diagrams/ch03_fig01_gantt_overview}
+  \bicaption{Diagrama de Gantt de la planificación inicial: reunión inicial el 11 de enero de 2027 y tres sprints (7 semanas)}{Gantt chart of the initial planning: kick-off on 11 January 2027 and three sprints (7 weeks)}
+  \label{fig:ch03-gantt-overview}
+\end{figure}
+
+\bilingual{%
+  La Figura~\ref{fig:ch03-gantt-overview} muestra la vista general; las
+  Figuras~\ref{fig:ch03-gantt-sprint1} a~\ref{fig:ch03-gantt-sprint3} detallan, día a
+  día, las fases de cada sprint
+  % TEMPLATE NOTE: delete this sentence in your thesis
+  (datos de ejemplo inventados).
+}{%
+  Figure~\ref{fig:ch03-gantt-overview} gives the general view; Figures~\ref{fig:ch03-gantt-sprint1}
+  to~\ref{fig:ch03-gantt-sprint3} break each sprint down into its phases, day by
+  day
+  % TEMPLATE NOTE: delete this sentence in your thesis
+  (made-up example data).
+}
+
+% The day-by-day chart macro, shared by every img/diagrams/ch03_figNN_gantt_sprintN.tex
+\input{img/diagrams/ch03_sprint_gantt_macro}
+
+\begin{figure}[htbp]
+  \centering
+  \input{img/diagrams/ch03_fig02_gantt_sprint1}
+  \bicaption{Planificación detallada del Sprint 1: análisis de requisitos (30\,h)}{Detailed planning of Sprint 1: requirements analysis (30\,h)}
+  \label{fig:ch03-gantt-sprint1}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \input{img/diagrams/ch03_fig03_gantt_sprint2}
+  \bicaption{Planificación detallada del Sprint 2: diseño de la arquitectura (35\,h)}{Detailed planning of Sprint 2: architecture design (35\,h)}
+  \label{fig:ch03-gantt-sprint2}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \input{img/diagrams/ch03_fig04_gantt_sprint3}
+  \bicaption{Planificación detallada del Sprint 3: implementación del núcleo (40\,h)}{Detailed planning of Sprint 3: core implementation (40\,h)}
+  \label{fig:ch03-gantt-sprint3}
+\end{figure}
+
+\subsection{\bilingual{Riesgos}{Risks}}
+
+\bilingual{%
+  Identificación y análisis inicial de riesgos del proyecto. Cada riesgo
+  se documenta en su propia ficha, como en el ejemplo siguiente
+  % TEMPLATE NOTE: delete this sentence in your thesis
+  (ver \texttt{sheets/ch03\_risk\_sheet\_example.tex}):
+}{%
+  Identification and initial analysis of project risks. Each risk is
+  documented in its own sheet, as in the example below
+  % TEMPLATE NOTE: delete this sentence in your thesis
+  (see \texttt{sheets/ch03\_risk\_sheet\_example.tex}):
+}
+
+\input{sheets/ch03_risk_sheet_example}
+
+\subsection{\bilingual{Presupuesto inicial}{Initial Budget}}
+
+\bilingual{%
+  Estimación inicial de costes (personal, hardware, software, otros),
+  desglosada en cuatro paquetes (Tablas~\ref{tab:ch03-budget-pkg1} a~\ref{tab:ch03-budget-pkg4})
+  y resumida en la Tabla~\ref{tab:ch03-budget-initial-summary}. Cada paquete detalla sus
+  partidas (unidad, cantidad, precio y total) y las horas de mano de obra por
+  rol; los totales se calculan automáticamente
+  % TEMPLATE NOTE: delete this sentence in your thesis
+  (ver \texttt{sheets/ch03\_budget\_initial.tex}; datos de ejemplo inventados).
+}{%
+  Initial cost estimate (staff, hardware, software, other), broken down into
+  four packages (Tables~\ref{tab:ch03-budget-pkg1} to~\ref{tab:ch03-budget-pkg4}) and
+  summarised in Table~\ref{tab:ch03-budget-initial-summary}. Each package lists its items
+  (unit, quantity, price and total) and the labour hours per role; totals are
+  computed automatically
+  % TEMPLATE NOTE: delete this sentence in your thesis
+  (see \texttt{sheets/ch03\_budget\_initial.tex}; made-up example data).
+}
+
+% Budget helpers (\budgetrow, \budgettotal, ...) and the example budget
+\input{sheets/ch03_budget_macros}
+\input{sheets/ch03_budget_initial}
+
+\section{\bilingual{Ejecución del Proyecto}{Project Execution}}
+
+\subsection{\bilingual{Plan de seguimiento de la planificación}{Schedule Monitoring Plan}}
+
+\bilingual{%
+  Mecanismos de seguimiento (reuniones, herramientas, indicadores)
+  utilizados durante la ejecución.
+}{%
+  Monitoring mechanisms (meetings, tools, indicators) used during
+  execution.
+}
+
+\bilingual{%
+  Al cierre de cada sprint se compara el tiempo dedicado con el
+  planificado. La Figura~\ref{fig:ch03-schedule-deviation} muestra, por sprint y
+  en total, la desviación en horas y en porcentaje
+  % TEMPLATE NOTE: delete this sentence in your thesis
+  (datos de ejemplo inventados).
+}{%
+  At the close of each sprint the time spent is compared with the planned
+  time. Figure~\ref{fig:ch03-schedule-deviation} shows, per sprint and in total,
+  the deviation in hours and in percent
+  % TEMPLATE NOTE: delete this sentence in your thesis
+  (made-up example data).
+}
+
+\begin{figure}[htbp]
+  \centering
+  \input{img/diagrams/ch03_fig05_schedule_deviation}
+  \bicaption{Desviación temporal por sprint: horas planificadas frente a reales}{Schedule deviation per sprint: planned vs.\ actual hours}
+  \label{fig:ch03-schedule-deviation}
+\end{figure}
+
+\bilingual{%
+  Además, el \emph{burndown chart} de la Figura~\ref{fig:ch03-burndown} muestra
+  el trabajo pendiente al final de cada semana: cuanto más cerca esté la línea
+  real de la ideal, mejor se está cumpliendo la planificación
+  % TEMPLATE NOTE: delete this sentence in your thesis
+  (datos de ejemplo inventados).
+}{%
+  In addition, the burndown chart in Figure~\ref{fig:ch03-burndown} shows the work
+  remaining at the end of each week: the closer the actual line stays to the
+  ideal one, the better the project keeps up with the plan
+  % TEMPLATE NOTE: delete this sentence in your thesis
+  (made-up example data).
+}
+
+\begin{note}
+  \bilingual{%
+    Este gráfico \textbf{se puede obtener dinámicamente del proyecto, a
+    partir de los \emph{issues} de GitHub}, siempre que se usen correctamente
+    los \emph{milestones} y se cierren los \emph{issues} al terminar cada
+    tarea: cada \emph{milestone} es un sprint, el trabajo total es la suma de
+    las estimaciones de sus \emph{issues}, y el trabajo pendiente de cada día
+    se calcula restando el de los \emph{issues} cerrados hasta esa fecha. La
+    línea ideal une el total con cero al final del sprint, y la real se
+    obtiene de las fechas de cierre. Así el \emph{burndown} se actualiza solo,
+    sin mantenerlo a mano.
+  }{%
+    This chart \textbf{can be obtained dynamically from the project, using
+    the GitHub issues}, provided milestones are used correctly and issues are
+    closed when each task is finished: every milestone is a sprint, the total
+    work is the sum of the estimates of its issues, and the work remaining on
+    each day is computed by subtracting that of the issues closed up to that
+    date. The ideal line joins the total with zero at the end of the sprint,
+    and the actual one comes from the closing dates. This way the burndown
+    updates itself, without maintaining it by hand.
+  }
+\end{note}
+
+\begin{figure}[htbp]
+  \centering
+  \input{img/diagrams/ch03_fig06_burndown}
+  \bicaption{Burndown chart del proyecto: trabajo pendiente por semana (horas)}{Project burndown chart: remaining work per week (hours)}
+  \label{fig:ch03-burndown}
+\end{figure}
+
+\subsection{\bilingual{Bitácora de incidencias del Proyecto}{Project Issue Log}}
+
+\bilingual{%
+  Registro de incidencias relevantes surgidas durante el desarrollo.
+}{%
+  Log of relevant incidents that arose during development.
+}
+
+\subsection{\bilingual{Riesgos}{Risks}}
+
+\bilingual{%
+  Actualización del análisis de riesgos durante la ejecución del
+  proyecto.
+}{%
+  Updated risk analysis during project execution.
+}
+
+\section{\bilingual{Cierre del proyecto}{Project Closure}}
+
+\subsection{\bilingual{Planificación final}{Final Planning}}
+
+\bilingual{%
+  Comparativa entre la planificación inicial y la ejecución real del
+  proyecto.
+}{%
+  Comparison between the initial plan and the actual execution of the
+  project.
+}
+
+\subsection{\bilingual{Informe final de riesgos}{Final Risk Report}}
+
+\bilingual{%
+  Balance final de los riesgos identificados y su materialización.
+}{%
+  Final assessment of the identified risks and how they materialized.
+}
+
+\subsection{\bilingual{Presupuesto final de costes}{Final Cost Budget}}
+
+\bilingual{%
+  Comparativa entre el presupuesto inicial y el coste final del
+  proyecto.
+}{%
+  Comparison between the initial budget and the final cost of the
+  project.
+}
+
+% Final budget (example data): the initial summary repeated with deviations
+\input{sheets/ch03_budget_final}
+
+\subsection{\bilingual{Informe de lecciones aprendidas}{Lessons Learned Report}}
+
+\bilingual{%
+  Principales lecciones aprendidas durante el desarrollo del proyecto.
+}{%
+  Main lessons learned during the development of the project.
+}

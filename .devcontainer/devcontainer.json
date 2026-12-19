@@ -1,0 +1,41 @@
+{
+  // Single source of truth for the build environment: CI (.github/workflows/build-thesis.yml)
+  // builds inside this very Dev Container, so there is no second image reference.
+  // XeLaTeX, biber, make, every LaTeX package and Carlito are already installed.
+  // Pinned by digest (latest-full as of 2026-12-13) for reproducible builds; to
+  // bump it, change the digest ONLY here and verify with a clean rebuild.
+  "name": "TFG LaTeX (XeLaTeX + biber)",
+  "image": "texlive/texlive:latest-full@sha256:4817e449593b3a0ae547200910a337721633926d5dbcd3116ec718e3be1f988d",
+  "customizations": {
+    "vscode": {
+      "extensions": ["James-Yu.latex-workshop", "anthropic.claude-code", "eamodio.gitlens"],
+      "settings": {
+        "latex-workshop.latex.tools": [
+          {
+            "name": "xelatex",
+            "command": "xelatex",
+            "args": ["-synctex=1", "-interaction=nonstopmode", "-file-line-error", "%DOC%"]
+          },
+          {
+            "name": "biber",
+            "command": "biber",
+            "args": ["%DOCFILE%"]
+          }
+        ],
+        "latex-workshop.latex.recipes": [
+          {
+            "name": "xelatex ➜ biber ➜ xelatex ➜ xelatex",
+            "tools": ["xelatex", "biber", "xelatex", "xelatex"]
+          }
+        ],
+        "latex-workshop.latex.recipe.default": "first",
+        "latex-workshop.latex.autoBuild.run": "onSave",
+        "latex-workshop.latex.clean.fileExtensions": [
+          "*.aux", "*.bbl", "*.bcf", "*.blg", "*.fdb_latexmk", "*.fls",
+          "*.lof", "*.log", "*.lol", "*.lot", "*.out", "*.run.xml",
+          "*.synctex.gz", "*.toc"
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,41 @@
+% Story map: sprints (rows, = milestones) by work area / epic (columns, = labels).
+% Each card is one user story, in the colour of its sprint. With GitHub issues
+% and Projects used properly the stories (and this map) can be dumped from there.
+% EXAMPLE DATA -- edit the epics and the \storycard calls
+% (\storycard{sprint}{column}{US id}{title}).
+% Loads ch03_gantt_palette itself (fishualize colours: sprintN, sprintN-text,
+% epic; sprint list \sprintids), so it does not depend on chapter 3 having been
+% input first. Included from chapters/ch05_system_requirements.tex.
+\input{img/diagrams/ch03_gantt_palette}
+% Geometry: 4 columns of 3.3 cm + a 1.7 cm sprint label column = text width.
+\def\storycard#1#2#3#4{%
+  \node[fill=sprint#1, text=sprint#1-text, rounded corners=3pt,
+        minimum width=3.15cm, minimum height=1.6cm, text width=2.95cm, align=center,
+        font=\scriptsize] at (1.7+#2*3.3-1.65,-#1*2) {\textbf{#3}\\ #4};%
+}
+\begin{tikzpicture}[x=1cm, y=1cm]
+  % Column headers: the epics (the "backbone" of the map)
+  \foreach \c/\e in {1/{\bilingual{Autenticación}{Authentication}},
+                     2/{\bilingual{Gestión de datos}{Data management}},
+                     3/{\bilingual{Informes}{Reports}},
+                     4/{\bilingual{Documentación}{Documentation}}} {
+    \node[fill=epic, text=epic-text, rounded corners=3pt, minimum width=3.15cm,
+          minimum height=0.8cm, font=\footnotesize\bfseries]
+      at (1.7+\c*3.3-1.65,0) {\e};
+  }
+  % Row labels: the sprints
+  \foreach \s in \sprintids {
+    \node[fill=sprint\s, text=sprint\s-text, rounded corners=3pt, minimum width=1.5cm,
+          minimum height=1.6cm, font=\footnotesize\bfseries] at (0.75,-\s*2) {Sprint \s};
+    \draw[gray!30] (1.6,-\s*2-1) -- (14.9,-\s*2-1);
+  }
+  % Cards (sprint, column, id, title: "As a [ROLE] I want ...")
+  \storycard{1}{1}{US-1}{\bilingual{Como usuario quiero iniciar sesión}{As a user I want to log in}}
+  \storycard{1}{2}{US-2}{\bilingual{Como usuario quiero consultar el listado de elementos}{As a user I want to browse the item list}}
+  \storycard{2}{2}{US-3}{\bilingual{Como usuario quiero crear y editar elementos}{As a user I want to create and edit items}}
+  \storycard{2}{3}{US-4}{\bilingual{Como usuario quiero ver un resumen de mi actividad}{As a user I want to view a summary of my activity}}
+  \storycard{2}{4}{US-5}{\bilingual{Como desarrollador quiero una guía de instalación}{As a developer I want an installation guide}}
+  \storycard{3}{1}{US-6}{\bilingual{Como administrador quiero gestionar los roles de usuario}{As an administrator I want to manage user roles}}
+  \storycard{3}{3}{US-7}{\bilingual{Como usuario quiero exportar un informe}{As a user I want to export a report}}
+  \storycard{3}{4}{US-8}{\bilingual{Como usuario quiero un manual de usuario}{As a user I want a user manual}}
+\end{tikzpicture}
