@@ -316,6 +316,7 @@ below, pick another fishualize palette; do not make up colors.
 | `Coryphaena_hippurus` | `#003c74` `#4a88f8` `#02b6a3` `#9dce03` `#f1e700` | Cool-to-yellow categories; line charts |
 | `Etheostoma_spectabile` | `#cc3d24` `#f3c558` `#6dae90` `#30b4cc` `#004f7a` | Warm/cool contrast (planned vs. actual, pros vs. cons) |
 | `Stegastes_variabilis` | `#4F22F2` `#173761` `#F8BB19` `#CAAF01` `#4A57AA` | Currently used by the `ch02` Gantts/bar chart; dark violet/navy + yellow (white text on the dark bars) |
+| `Bodianus_pulchellus` | `#de0502` `#d44d78` `#c190b2` `#78bbdc` `#fdf50a` | Used by `ch02` planned-vs-actual charts (deviation bars, burndown): planned = `#78bbdc`, actual = `#de0502` (red) |
 | `Zebrasoma_velifer` | `#283f99` `#cfc9c8` `#f1eb58` `#aa812d` `#442316` | Sober look; neutral grey as "done/inactive" |
 
   Add each new palette here, verbatim from the CSV, when you start using it.

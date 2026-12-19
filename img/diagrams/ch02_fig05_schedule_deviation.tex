@@ -23,10 +23,10 @@
   }
   \node[anchor=south, gray] at (0.5,\deviationmax+2) {h};
   \draw[gray!60] (0.5,0) -- (\nsprints+0.5,0);
-  % Bars (planned = fish1, actual = fish4), value on top, deviation below
+  % Bars (planned = light blue, actual = red (Bodianus_pulchellus)), value on top, deviation below
   \foreach \s/\p/\a in \deviationdata {
-    \fill[fish1] (\s-0.33,0) rectangle (\s-0.01,\p);
-    \fill[fish4] (\s+0.01,0) rectangle (\s+0.33,\a);
+    \fill[planned] (\s-0.33,0) rectangle (\s-0.01,\p);
+    \fill[actual] (\s+0.01,0) rectangle (\s+0.33,\a);
     \node[anchor=south] at (\s-0.17,\p) {\p};
     \node[anchor=south] at (\s+0.17,\a) {\a};
     \pgfmathtruncatemacro{\dh}{\a-\p}
@@ -47,8 +47,8 @@
      \signednum{\totdh}\,h
      (\signednum{\totdpct}\,\%)};
   % Legend
-  \fill[fish1] (0.5,-29) rectangle (0.6,-25);
+  \fill[planned] (0.5,-29) rectangle (0.6,-25);
   \node[anchor=west] at (0.62,-27) {\bilingual{Planificado}{Planned}};
-  \fill[fish4] (1.6,-29) rectangle (1.7,-25);
+  \fill[actual] (1.6,-29) rectangle (1.7,-25);
   \node[anchor=west] at (1.72,-27) {\bilingual{Real (al cierre del sprint)}{Actual (at sprint close)}};
 \end{tikzpicture}

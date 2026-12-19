@@ -2,13 +2,20 @@
 % actual vs. ideal (straight line from the total to zero).
 % EXAMPLE DATA -- edit \burndowntotal, \burndownweeks and \burndownactual
 % (one (week,remaining h) pair per week, starting at week 0 with the total).
-% Needs ch02_gantt_palette (fishualize colours). Included from
+% Needs ch02_gantt_palette (fishualize colours; `planned`/`actual`). Included from
 % chapters/ch02_planning_and_management.tex via \input.
 \def\burndowntotal{105}  % planned hours = remaining at week 0
 \def\burndownweeks{7}    % project length in weeks
 \def\burndownymax{120}   % top of the y axis (multiple of 20)
 \def\burndownactual{(0,105) (1,100) (2,88) (3,82) (4,70) (5,48) (6,22) (7,0)}
 \begin{tikzpicture}[x=1.5cm, y=0.04cm, font=\footnotesize]
+  % Sprint bands (same colours as the Gantts), labelled above the chart.
+  % EXAMPLE DATA -- edit: sprint/first week/last week (as in the sprint table).
+  \foreach \s/\ws/\we in {1/0/2, 2/2/4, 3/4/7} {
+    \fill[sprint\s!15] (\ws,0) rectangle (\we,\burndownymax);
+    \fill[sprint\s] (\ws,\burndownymax) rectangle (\we,\burndownymax+9);
+    \node[sprint\s-text, font=\footnotesize\bfseries] at ({(\ws+\we)/2},\burndownymax+4.5) {Sprint \s};
+  }
   % Grid, axes and labels
   \foreach \y in {0,20,...,\burndownymax} {
     \draw[gray!25] (0,\y) -- (\burndownweeks,\y);
@@ -19,16 +26,16 @@
     \node[anchor=north, gray] at (\w,-2) {\w};
   }
   \draw[gray!60] (0,0) -- (\burndownweeks,0);
-  \node[anchor=east, gray] at (-0.1,\burndownymax+10) {h};
+  \node[anchor=east, gray] at (-0.45,\burndownymax+4.5) {h};
   \node[anchor=north] at ({\burndownweeks/2},-12) {\bilingual{Semana}{Week}};
   % Ideal (dashed) and actual (solid, with markers: distinguishable in B/W)
   \draw[fish2, very thick, dashed] (0,\burndowntotal) -- (\burndownweeks,0);
-  \draw[fish1, very thick, mark=*, mark size=2pt, mark options={solid}]
+  \draw[actual, very thick, mark=*, mark size=2pt, mark options={solid}]
     plot coordinates {\burndownactual};
   % Legend
   \draw[fish2, very thick, dashed] (3.6,\burndownymax-4) -- (4.1,\burndownymax-4);
   \node[anchor=west] at (4.15,\burndownymax-4) {\bilingual{Ideal}{Ideal}};
-  \draw[fish1, very thick] (5.1,\burndownymax-4) -- (5.6,\burndownymax-4);
-  \fill[fish1] (5.35,\burndownymax-4) circle (2pt);
+  \draw[actual, very thick] (5.1,\burndownymax-4) -- (5.6,\burndownymax-4);
+  \fill[actual] (5.35,\burndownymax-4) circle (2pt);
   \node[anchor=west] at (5.65,\burndownymax-4) {\bilingual{Real}{Actual}};
 \end{tikzpicture}
