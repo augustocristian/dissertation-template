@@ -67,8 +67,8 @@ xelatex main.tex && biber main && xelatex main.tex && xelatex main.tex
 
 ### Opción 1: Dev Container (por defecto)
 
-Es la misma imagen (`texlive/texlive:latest-full`) que usa GitHub Actions, así
-que el PDF local y el de CI coinciden. No instalas LaTeX.
+Es la misma imagen (`texlive/texlive:latest-full`, fijada por digest) que usa
+GitHub Actions, así que el PDF local y el de CI coinciden. No instalas LaTeX.
 
 1. Instala [Docker](https://docs.docker.com/get-docker/) y [VSCode](https://code.visualstudio.com/) con la extensión
    [Dev Containers](https://marketplace.visualstudio.com/items?itemName=ms-vscode-remote.remote-containers).
@@ -76,7 +76,7 @@ que el PDF local y el de CI coinciden. No instalas LaTeX.
 3. Abre `main.tex`: se compila solo cada vez que guardas (`Ctrl+S`); también puedes pulsar ▶ (`Ctrl+Alt+B`). Ya está
    configurada la receta `xelatex ➜ biber ➜ xelatex ➜ xelatex`.
 
-Sin VSCode: `docker run --rm -v "$PWD":/work -w /work texlive/texlive:latest-full bash -c "xelatex main.tex && biber main && xelatex main.tex && xelatex main.tex"`
+Sin VSCode: `docker run --rm -v "$PWD":/work -w /work texlive/texlive:latest-full@sha256:4817e449593b3a0ae547200910a337721633926d5dbcd3116ec718e3be1f988d bash -c "xelatex main.tex && biber main && xelatex main.tex && xelatex main.tex"`
 (en PowerShell, `${PWD}` en lugar de `$PWD`).
 
 ### Opción 2: instalación local (sin Docker)

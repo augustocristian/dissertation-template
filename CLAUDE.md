@@ -36,7 +36,11 @@ Two ways, both documented in `README.md`:
 1. **Dev Container (default)**: `.devcontainer/devcontainer.json` uses the
    same `texlive/texlive:latest-full` image as CI and bundles the LaTeX
    Workshop recipe (xelatex → biber → xelatex ×2) in its VSCode settings.
-   Keep the image in sync with the workflow's `container.image`.
+   The image is pinned by digest, and the workflow's `container.image`
+   must carry the same digest. Actions are pinned to commit SHAs with a
+   `# vX.Y.Z` comment, runners to `ubuntu-24.04`. To bump the TeX Live image:
+   take the new `latest-full` digest from Docker Hub, update both files,
+   and verify with a clean rebuild.
 2. **Local install (opt-in)**: no `.vscode/settings.json` is committed; the
    README tells the user to create it (recipe snippet) if they can't use Docker.
 

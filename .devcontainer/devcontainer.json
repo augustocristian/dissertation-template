@@ -1,8 +1,9 @@
 {
   // Same image as CI (.github/workflows/build-thesis.yml): XeLaTeX, biber,
-  // every LaTeX package and Carlito already installed.
+  // every LaTeX package and Carlito already installed. Pinned by digest
+  // (latest-full as of 2026-12-13) for reproducible builds; bump it in both files.
   "name": "TFG LaTeX (XeLaTeX + biber)",
-  "image": "texlive/texlive:latest-full",
+  "image": "texlive/texlive:latest-full@sha256:4817e449593b3a0ae547200910a337721633926d5dbcd3116ec718e3be1f988d",
   "customizations": {
     "vscode": {
       "extensions": ["James-Yu.latex-workshop"],
