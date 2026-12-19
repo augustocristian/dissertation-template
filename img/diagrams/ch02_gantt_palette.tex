@@ -1,15 +1,19 @@
-% fishualize palette `Hypsypops_rubicundus` (https://github.com/nschiett/fishualize,
+% fishualize palette `Stegastes_variabilis` (https://github.com/nschiett/fishualize,
 % data/fishcolors.csv). IRON RULE (CLAUDE.md): every figure takes its colours
-% from fishualize. To change palette, edit only the five HTML codes below.
-\definecolor{fish1}{HTML}{0C59FE}
-\definecolor{fish2}{HTML}{15E0FA}
-\definecolor{fish3}{HTML}{FEC700}
-\definecolor{fish4}{HTML}{FB7200}
-\definecolor{fish5}{HTML}{FC0F00}
+% from fishualize. To change palette, edit only the five HTML codes below
+% (and the sprintN-text colours if the new colours are light/dark).
+\definecolor{fish1}{HTML}{4F22F2}
+\definecolor{fish2}{HTML}{173761}
+\definecolor{fish3}{HTML}{F8BB19}
+\definecolor{fish4}{HTML}{CAAF01}
+\definecolor{fish5}{HTML}{4A57AA}
 % One colour per sprint, shared by the overview and the per-sprint Gantts so a
 % sprint keeps its colour across figures. Categories take the palette in order.
 \colorlet{sprint1}{fish1}
 \colorlet{sprint2}{fish2}
 \colorlet{sprint3}{fish3}
-% Labels are always black, never white: fish2/fish3 are too pale for white text
-% and black reads on every bar tint (and in B/W print).
+% Text drawn ON a sprint's bar: white on the dark colours, black on the light
+% one. Labels outside the bars (hours, dates) are always black.
+\colorlet{sprint1-text}{white}
+\colorlet{sprint2-text}{white}
+\colorlet{sprint3-text}{black}

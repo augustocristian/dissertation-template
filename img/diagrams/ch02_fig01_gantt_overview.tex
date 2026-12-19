@@ -12,7 +12,7 @@
     \node[anchor=east] at (-0.2,\s) {Sprint \s};
     \fill[sprint\s, rounded corners=3pt] (\ws,\s-0.32) rectangle (\we,\s+0.32);
     \pgfmathtruncatemacro{\wk}{\we-\ws}
-    \node[black, font=\footnotesize\bfseries] at ({(\ws+\we)/2},\s) {\wk\,\bilingual{sem.}{wk}};
+    \node[sprint\s-text, font=\footnotesize\bfseries] at ({(\ws+\we)/2},\s) {\wk\,\bilingual{sem.}{wk}};
   }
   \node[anchor=east] at (-0.2,4) {\bilingual{Reunión inicial (11 ene)}{Kick-off meeting (11 Jan)}};
   \fill[black!70] (0,3.65) -- (0.2,4) -- (0,4.35) -- (-0.2,4) -- cycle;
