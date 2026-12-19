@@ -295,9 +295,9 @@ matplotlib/R plot…) takes its colors from the
 ad-hoc, theme or library-default colors. If a figure doesn't fit any palette
 below, pick another fishualize palette; do not make up colors.
 
-- One palette = one fish species, 5 hex colors. The full list (175 species)
-  is `data/fishcolors.csv` in that repo (`option,hex`); `fish_palettes()` in R
-  lists the names. Look hex codes up there, never invent or "approximate" them.
+- One palette = one fish species, 5 hex colors. All 175 palettes are vendored
+  in `.claude/palettes/fishcolors.csv` (`option,hex`; see the README next to
+  it). Look hex codes up there, never invent or "approximate" them.
 - **Default palette** (use unless the user names another):
   `Hypsypops_rubicundus`.
 - Pick by purpose; all hex values below are copied verbatim from
