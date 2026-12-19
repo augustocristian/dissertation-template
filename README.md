@@ -71,7 +71,7 @@ Es la misma imagen (`texlive/texlive:latest-full`) que usa GitHub Actions, así
 que el PDF local y el de CI coinciden. No instalas LaTeX.
 
 1. Instala [Docker](https://docs.docker.com/get-docker/) y [VSCode](https://code.visualstudio.com/) con la extensión
-   [Dev Containers](https://marketplace.visualstudio.com/items?itemName=ms-vscode-remotecontainers.remote-containers).
+   [Dev Containers](https://marketplace.visualstudio.com/items?itemName=ms-vscode-remote.remote-containers).
 2. Abre la carpeta y pulsa **Reopen in Container** (la primera vez descarga ~5 GB).
 3. Abre `main.tex` y pulsa ▶ *Build LaTeX project* (`Ctrl+Alt+B`). Ya está
    configurada la receta `xelatex ➜ biber ➜ xelatex ➜ xelatex`.
