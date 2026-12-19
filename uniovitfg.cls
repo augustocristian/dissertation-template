@@ -34,7 +34,8 @@
 %% can be switched at runtime with \thesislanguage (see below). Spanish is
 %% the default/main language, matching the original template.
 %% ---------------------------------------------------------------------------
-\RequirePackage[english,spanish,es-noshorthands,es-lcroman]{babel}
+% es-tabla: Spanish babel says "Cuadro" by default; this thesis wants "Tabla".
+\RequirePackage[english,spanish,es-noshorthands,es-lcroman,es-tabla]{babel}
 
 %% ---------------------------------------------------------------------------
 %% Page geometry (same as the Word template: A4, 2.5/3 cm margins)
@@ -101,6 +102,7 @@
 \RequirePackage{enumitem}
 \RequirePackage{booktabs}
 \RequirePackage{array}
+\RequirePackage{tabularx}  % full-width tables (budget)
 
 %% All table rules (\hline, \toprule/\midrule/\bottomrule from booktabs)
 %% are teal, matching the rest of the corporate identity; use
@@ -591,7 +593,7 @@
 %% chapter to describe one risk, WBS work package, stakeholder, etc. --
 %% a teal title bar followed by field/value rows. Sheets are meant to
 %% live in their own files under sheets/ and be pulled in with \input,
-%% see sheets/risk_sheet_example.tex.
+%% see sheets/ch02_risk_sheet_example.tex.
 %% ---------------------------------------------------------------------------
 \newenvironment{sheet}[1]{%
   \begingroup

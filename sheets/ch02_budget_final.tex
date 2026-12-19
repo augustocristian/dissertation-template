@@ -1,0 +1,118 @@
+%% ============================================================================
+%% Final budget: the initial summary repeated next to the final costs, with the
+%% deviation per line (EXAMPLE DATA -- replace the \budgetsetfinal expressions).
+%% Needs sheets/ch02_budget_macros.tex and sheets/ch02_budget_initial.tex
+%% (it reuses \budgetpkgval{N}, \budgetpem, \budgetgg, \budgetbi, \budgetsub,
+%% \budgetiva and \budgetgrand computed there). Included from
+%% chapters/ch02_planning_and_management.tex with \input.
+%% ============================================================================
+
+% ---- Final cost of every package (example: initial cost + what changed) -----
+\newcommand{\budgetsetfinal}[2]{\expandafter\xdef\csname budgetfin#1\endcsname{\fpeval{round(#2,2)}}}
+\newcommand{\budgetfinval}[1]{\csname budgetfin#1\endcsname}
+\budgetsetfinal{1}{\budgetpkgval{1}+6*22}   % 6 extra developer hours (22 EUR/h)
+\budgetsetfinal{2}{\budgetpkgval{2}}        % hardware: no change
+\budgetsetfinal{3}{\budgetpkgval{3}+25}     % one more month of hosting (25 EUR)
+\budgetsetfinal{4}{\budgetpkgval{4}+2*12}   % two more trips (12 EUR each)
+\edef\budgetpemF{\fpeval{round(\budgetfinval{1}+\budgetfinval{2}+\budgetfinval{3}+\budgetfinval{4},2)}}
+\edef\budgetggF{\fpeval{round(0.12*\budgetpemF,2)}}
+\edef\budgetbiF{\fpeval{round(0.06*\budgetpemF,2)}}
+\edef\budgetsubF{\fpeval{round(\budgetpemF+\budgetggF+\budgetbiF,2)}}
+\edef\budgetivaF{\fpeval{round(0.21*\budgetsubF,2)}}
+\edef\budgetgrandF{\fpeval{round(\budgetsubF+\budgetivaF,2)}}
+\edef\budgetdevabs{\fpeval{round(\budgetgrandF-\budgetgrand,2)}}
+\edef\budgetdevpct{\fpeval{round(100*(\budgetgrandF-\budgetgrand)/\budgetgrand,1)}}
+
+% ---- Helpers: signed amounts and percentages, comparison rows ---------------
+\newcommand{\budgetsigned}[1]{%
+  \ifnum\fpeval{(#1)<0}=1 \textminus\budgetmoney{\fpeval{abs(#1)}}%
+  \else\ifnum\fpeval{(#1)>0}=1 +\budgetmoney{#1}\else\budgetmoney{0}\fi\fi}
+\newcommand{\budgetpercent}[1]{{%
+  \ifthesisenglish
+    \pgfkeys{/pgf/number format/.cd,fixed,fixed zerofill,precision=1,assume math mode}%
+  \else
+    \pgfkeys{/pgf/number format/.cd,fixed,fixed zerofill,precision=1,assume math mode,use comma}%
+  \fi
+  \ifnum\fpeval{(#1)<0}=1 \textminus\pgfmathprintnumber{\fpeval{abs(#1)}}%
+  \else\ifnum\fpeval{(#1)>0}=1 +\pgfmathprintnumber{#1}\else\pgfmathprintnumber{0}\fi\fi\,\%}}
+% label, initial, final -> deviation in EUR and in %
+\newcommand{\budgetcmp}[3]{%
+  #1 & \budgetmoney{#2} & \budgetmoney{#3} &
+  \budgetsigned{\fpeval{#3-(#2)}} & \budgetpercent{\fpeval{round(100*(#3-(#2))/(#2),1)}} \\}
+\newcommand{\budgetcmpsum}[3]{%
+  \rowcolor{uoTeal!12}\textbf{#1} & \textbf{\budgetmoney{#2}} & \textbf{\budgetmoney{#3}} &
+  \textbf{\budgetsigned{\fpeval{#3-(#2)}}} &
+  \textbf{\budgetpercent{\fpeval{round(100*(#3-(#2))/(#2),1)}}} \\}
+
+% ---- Narrative: where the budget deviated -----------------------------------
+\bilingual{%
+  El presupuesto final asciende a \budgetmoney{\budgetgrandF} (IVA incluido),
+  frente a los \budgetmoney{\budgetgrand} previstos inicialmente: una
+  desviación de \budgetsigned{\budgetdevabs}
+  (\budgetpercent{\budgetdevpct}). La Tabla~\ref{tab:ch02-budget-final}
+  repite el resumen del presupuesto inicial junto a los costes finales.
+
+  La desviación se concentra en tres paquetes. En \textbf{recursos humanos}
+  (\budgetsigned{\fpeval{\budgetfinval{1}-\budgetpkgval{1}}}) se dedicaron 6 horas
+  de desarrollo más de las previstas, la misma desviación de +6\,h que muestra
+  la Figura~\ref{fig:ch02-schedule-deviation}, causada por el Sprint~3. En
+  \textbf{software} (\budgetsigned{\fpeval{\budgetfinval{3}-\budgetpkgval{3}}}) fue
+  necesario un mes adicional de alojamiento del prototipo, y en \textbf{otros
+  gastos} (\budgetsigned{\fpeval{\budgetfinval{4}-\budgetpkgval{4}}}) se
+  realizaron dos desplazamientos más a reuniones. El \textbf{hardware} no
+  varió. Gastos generales, beneficio industrial e IVA se desvían de forma
+  proporcional, al calcularse sobre el total de los paquetes.
+}{%
+  The final budget amounts to \budgetmoney{\budgetgrandF} (VAT included),
+  against the \budgetmoney{\budgetgrand} initially planned: a deviation of
+  \budgetsigned{\budgetdevabs} (\budgetpercent{\budgetdevpct}).
+  Table~\ref{tab:ch02-budget-final} repeats the initial budget summary next
+  to the final costs.
+
+  The deviation is concentrated in three packages. In \textbf{human resources}
+  (\budgetsigned{\fpeval{\budgetfinval{1}-\budgetpkgval{1}}}) 6 more development
+  hours than planned were spent, the same +6\,h deviation shown in
+  Figure~\ref{fig:ch02-schedule-deviation}, caused by Sprint~3. In
+  \textbf{software} (\budgetsigned{\fpeval{\budgetfinval{3}-\budgetpkgval{3}}}) one
+  extra month of prototype hosting was needed, and in \textbf{other costs}
+  (\budgetsigned{\fpeval{\budgetfinval{4}-\budgetpkgval{4}}}) two more trips to
+  meetings were made. \textbf{Hardware} did not change. Overheads, industrial
+  profit and VAT deviate proportionally, as they are computed on the total of
+  the packages.
+}
+
+% ---- Table: initial vs. final summary ---------------------------------------
+\begin{table}[htbp]
+  \centering\small\setlength{\tabcolsep}{4pt}
+  \ifthesisenglish %chktex 1
+    \caption{Final budget: summary and deviation from the initial budget}
+  \else
+    \caption{Presupuesto final: resumen y desviación respecto al inicial}
+  \fi%
+  \label{tab:ch02-budget-final}
+  \begin{tabularx}{\textwidth}{@{}Xrrrr@{}}
+    \toprule
+    \rowcolor{uoTeal}
+    \multicolumn{1}{@{}l}{\color{white}\bfseries\bilingual{Concepto}{Item}} &
+    {\color{white}\bfseries\bilingual{Inicial}{Initial}} &
+    {\color{white}\bfseries Final} &
+    {\color{white}\bfseries\bilingual{Desviación}{Deviation}} &
+    {\color{white}\bfseries\%} \\
+    \midrule
+    \budgetcmp{\bilingual{Paquete 1: Recursos humanos}{Package 1: Human resources}}{\budgetpkgval{1}}{\budgetfinval{1}}
+    \budgetcmp{\bilingual{Paquete 2: Hardware}{Package 2: Hardware}}{\budgetpkgval{2}}{\budgetfinval{2}}
+    \budgetcmp{\bilingual{Paquete 3: Software}{Package 3: Software}}{\budgetpkgval{3}}{\budgetfinval{3}}
+    \budgetcmp{\bilingual{Paquete 4: Otros gastos}{Package 4: Other costs}}{\budgetpkgval{4}}{\budgetfinval{4}}
+    \midrule
+    \budgetcmpsum{\bilingual{Total paquetes (PEM)}{Total packages (PEM)}}{\budgetpem}{\budgetpemF}
+    \budgetcmp{\bilingual{Gastos generales (12\,\% PEM)}{Overheads (12\,\% PEM)}}{\budgetgg}{\budgetggF}
+    \budgetcmp{\bilingual{Beneficio industrial (6\,\% PEM)}{Industrial profit (6\,\% PEM)}}{\budgetbi}{\budgetbiF}
+    \budgetcmpsum{Total}{\budgetsub}{\budgetsubF}
+    \budgetcmp{\bilingual{IVA (21\,\%)}{VAT (21\,\%)}}{\budgetiva}{\budgetivaF}
+    \midrule
+    \rowcolor{uoTeal!25}\textbf{\bilingual{Total presupuesto}{Total budget}} &
+    \textbf{\budgetmoney{\budgetgrand}} & \textbf{\budgetmoney{\budgetgrandF}} &
+    \textbf{\budgetsigned{\budgetdevabs}} & \textbf{\budgetpercent{\budgetdevpct}} \\
+    \bottomrule
+  \end{tabularx}
+\end{table}

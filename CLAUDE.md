@@ -114,9 +114,10 @@ and make the PDF available. No lint job, no log artifacts.
 | `declaration.tex`, `acknowledgements.tex` | Authorship statement / acknowledgements (header, no footer). |
 | `abstract.tex` | Resumen/Abstract page. **`\startmainmatter` here resets the page counter to 1**, matching the Word template. |
 | `chapters/ch0X_*.tex` | The 9 body chapters (below). `ch01` also demos the `\TODO`/`\augusto`/`\student` markers. |
-| `sheets/risk_sheet_example.tex` | Example `sheet` ("ficha" fact-card). |
+| `sheets/ch02_risk_sheet_example.tex` | Example `sheet` ("ficha" fact-card). |
 | `snippets/Average.java` | Example code file included via `\lstinputlisting`. |
 | `img/diagrams/` | TikZ figures, one per file, `\input` inside the chapter's `figure` env. Named `chXX_figYY_name.tex` (YY = figure number within the chapter). Shared helpers drop `figYY`: `ch02_gantt_palette.tex` (fishualize `fish1`–`fish5` + one `sprintN` colour per sprint) and `ch02_sprint_gantt_macro.tex` (`\sprintgantt`, day-by-day chart), each `\input` once in the chapter before the figures. `ch02` demos one overview Gantt (3 sprints) + one detailed Gantt per sprint with made-up phases; `ch02_fig05_schedule_deviation.tex` is a planned-vs-actual hours bar chart (deviation per sprint and total, computed from `\deviationdata`) and `ch02_fig06_burndown.tex` is the project burndown (remaining hours per week vs. ideal line, from `\burndownactual`), both in the monitoring-plan subsection; labels use `\bilingual`, captions the plain `\ifthesisenglish` pattern. In the `\sprintgantt` week-label list each date must be its own `\bilingual{..}{..}` item (a comma inside one makes a single label). |
+| `sheets/ch02_budget_*.tex` | Budget skeleton (example data, `tabularx` full-width tables): `ch02_budget_macros` (`\budgetrow`, `\budgetlabour`, `\budgettotal`…; money via `\fpeval`, so totals are computed, never typed; `\budgetreset` lives inside a header cell because `\rowcolor`/`\multicolumn` must be first in their row and `tabularx` typesets the body twice), `ch02_budget_initial` (4 packages + summary with 12 % overheads, 6 % profit, 21 % VAT) and `ch02_budget_final` (initial vs. final summary + a narrative of the deviation, numbers inserted from the same macros). |
 | `bibliography.bib` | 5 example references, all cited (biber lists only cited entries). |
 | `img/logos/` | Vector PDF logos: `logouniovi.pdf` (round seal, page header), `logouniovi-header.pdf` (despite the name: the FULL shield + wordmark, used on the cover), `logoepigijon.pdf` (header right by default), `logoeii.pdf` (used by `\schoolpreset{eii}`/`\degreepreset{software}` — exact name, no hyphen), `company_logo_placeholder.png` (replace for internship theses). |
 | `.devcontainer/` | `devcontainer.json`: default build environment (see Build). |
@@ -288,6 +289,24 @@ right after `\documentclass`.
   file only because both were requested together.
 - Demoed in `ch01` §1.1 (one `\TODO`, one `\augusto`, one `\student` at the
   same point — their three margin symbols overlap there; not a bug).
+
+## Naming of figures, tables and listings
+
+One scheme everywhere (`chXX` = the chapter's two-digit number, `YY` = the
+figure's number within that chapter, in order of appearance):
+
+| What | Pattern | Example |
+|---|---|---|
+| Figure file | `img/diagrams/chXX_figYY_<name>.tex` | `ch02_fig06_burndown.tex` |
+| Helper shared by several figures/tables of a chapter (palette, macros) | `chXX_<name>.tex` (no `figYY`) | `ch02_gantt_palette.tex`, `sheets/ch02_budget_macros.tex` |
+| Table / sheet file | `sheets/chXX_<name>.tex` | `sheets/ch02_budget_initial.tex`, `sheets/ch02_risk_sheet_example.tex` |
+| Label | `fig:chXX-<name>`, `tab:chXX-<name>`, `lst:chXX-<name>` | `fig:ch04-storymap`, `tab:ch02-budget-pkg1`, `lst:ch06-example-java` |
+
+`<name>` is lower-case; words are separated by `_` in file names and `-` in
+labels, and the label's `<name>` matches the file's (`ch02_fig01_gantt_overview.tex`
+→ `fig:ch02-gantt-overview`). Inserting a figure in the middle means renumbering the
+later `figYY` files. When you rename a file or label, grep for the old name in
+`chapters/`, `sheets/`, `README.md` and this file.
 
 ## Charts and diagrams: color palettes (fishualize)
 

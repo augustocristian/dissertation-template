@@ -52,7 +52,7 @@ IEEE y PDF automático.
    `chapters/ch01…ch09_*.tex` y `bibliography.bib`. Mantén los
    `\chapter`/`\section`.
 4. **Limpia el ejemplo**: marcadores `\TODO`/`\augusto`/`\student` del
-   capítulo 1, `sheets/risk_sheet_example.tex`, `snippets/Average.java`, tabla y
+   capítulo 1, `sheets/ch02_risk_sheet_example.tex`, `snippets/Average.java`, tabla y
    figura de ejemplo, y `img/logos/company_logo_placeholder.png` (sustitúyelo o bórralo).
 
 ---
@@ -181,6 +181,17 @@ Prueba local: `bash .github/scripts/pdf-name.sh`.
 
 ---
 
+## Convención de nombres
+
+`chXX` = número del capítulo; `YY` = número de la figura dentro del capítulo.
+
+| Qué | Patrón | Ejemplo |
+|---|---|---|
+| Fichero de figura | `img/diagrams/chXX_figYY_<nombre>.tex` | `ch02_fig06_burndown.tex` |
+| Auxiliar compartido (paleta, macros) | `chXX_<nombre>.tex` | `ch02_gantt_palette.tex` |
+| Tabla / ficha | `sheets/chXX_<nombre>.tex` | `sheets/ch02_budget_initial.tex` |
+| Etiqueta | `fig:chXX-<nombre>`, `tab:…`, `lst:…` | `fig:ch04-storymap` |
+
 ## Personalización
 
 ### Escuela y titulación
@@ -237,7 +248,7 @@ en un círculo (pasos de un manual).
 \end{sheet}
 ```
 
-Ejemplo: `sheets/risk_sheet_example.tex`.
+Ejemplo: `sheets/ch02_risk_sheet_example.tex`.
 
 ### Código en fichero aparte
 

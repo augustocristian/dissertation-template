@@ -2,6 +2,83 @@
 
 \section{\bilingual{Requisitos Funcionales}{Functional Requirements}}
 
+\subsection{\bilingual{Story mapping}{Story Mapping}}
+
+\bilingual{%
+  La Figura~\ref{fig:ch04-storymap} muestra el \emph{story map} del proyecto:
+  las columnas son las áreas de trabajo (épicas) y las filas, los sprints en
+  los que se entrega cada historia de usuario (datos de ejemplo inventados).
+
+  Este \emph{story map} \textbf{se puede generar dinámicamente a partir de
+  los \emph{issues} de GitHub}, siempre que se usen correctamente las
+  \emph{labels} y los \emph{milestones}: cada \emph{label} de área de trabajo
+  (p.\,ej. \texttt{area:autenticación}) define una \textbf{columna} y cada
+  \emph{milestone} (un sprint) define una \textbf{fila}; cada \emph{issue} es
+  una tarjeta, situada en la intersección de su \emph{label} y su
+  \emph{milestone}. De este modo el mapa siempre refleja el estado real del
+  proyecto sin redibujarlo a mano.
+}{%
+  Figure~\ref{fig:ch04-storymap} shows the story map of the project: the columns
+  are the work areas (epics) and the rows are the sprints in which each user
+  story is delivered (made-up example data).
+
+  This story map \textbf{can be generated dynamically from the GitHub
+  issues}, provided the \emph{labels} and \emph{milestones} are used
+  correctly: each work-area label (e.g.\ \texttt{area:authentication})
+  defines a \textbf{column} and each milestone (a sprint) defines a
+  \textbf{row}; every issue is a card, placed at the intersection of its
+  label and its milestone. This way the map always reflects the real state of
+  the project without redrawing it by hand.
+}
+
+\begin{figure}[htbp]
+  \centering
+  % Colours (sprintN) come from img/diagrams/ch02_gantt_palette, input in chapter 2.
+  \input{img/diagrams/ch04_fig01_storymap}
+  \ifthesisenglish %chktex 1
+    \caption{Story map: sprints (rows) by work area (columns)}
+  \else
+    \caption{Story map: sprints (filas) por área de trabajo (columnas)}
+  \fi%
+  \label{fig:ch04-storymap}
+\end{figure}
+
+\subsection{\bilingual{Historias de usuario}{User Stories}}
+
+\bilingual{%
+  Si los \emph{issues} y el \emph{GitHub Project} del repositorio se usan
+  correctamente, las historias de usuario \textbf{no se escriben a mano en
+  este documento: se pueden volcar directamente desde ahí}. Para ello, cada
+  historia debe ser un \emph{issue} con:
+  \begin{itemize}
+    \item un título con el formato \emph{«Como [ROL] quiero [OBJETIVO] para
+      [BENEFICIO]»};
+    \item sus criterios de aceptación en la descripción;
+    \item el \emph{milestone} del sprint en el que se entrega (fila del
+      \emph{story map}) y la \emph{label} del área de trabajo a la que
+      pertenece (columna), que determinan su posición en el mapa
+      (Figura~\ref{fig:ch04-storymap}).
+  \end{itemize}
+  Así, el \emph{story map} y el listado de historias con sus criterios de
+  aceptación salen de la misma fuente y se mantienen coherentes con el estado
+  real del proyecto.
+}{%
+  If the repository's issues and GitHub Project are used correctly, the user
+  stories are \textbf{not written by hand in this document: they can be dumped
+  straight from there}. For this, each story must be an issue with:
+  \begin{itemize}
+    \item a title in the form \emph{``As a [ROLE] I want [GOAL] so that
+      [BENEFIT]''};
+    \item its acceptance criteria in the description;
+    \item the milestone of the sprint in which it is delivered (row of the
+      story map) and the label of the work area it belongs to (column), which
+      determine its position in the map (Figure~\ref{fig:ch04-storymap}).
+  \end{itemize}
+  This way the story map and the list of stories with their acceptance
+  criteria come from the same source and stay consistent with the real state
+  of the project.
+}
+
 \subsection{\bilingual{Funciones del sistema}{System Functions}}
 
 \bilingual{%
