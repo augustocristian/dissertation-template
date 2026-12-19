@@ -170,6 +170,7 @@ Prueba local: `bash .github/scripts/pdf-name.sh`.
 │   └── 📇 risk_sheet_example.tex         ← ejemplo de "ficha"
 ├── 💻 snippets/
 │   └── ☕ Average.java                   ← ejemplo de código en fichero aparte
+├── 📊 img/diagrams/                     ← diagramas de Gantt en TikZ (colores fishualize)
 ├── 🔖 bibliography.bib                   ← referencias (IEEE)
 ├── 🖼️ img/
 │   └── 🏛️ logos/                         ← logotipos institucionales (PDF vectorial)

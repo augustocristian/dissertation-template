@@ -56,6 +56,67 @@
   \end{tabular}
 \end{table}
 
+% fishualize colours (one per sprint) shared by the three Gantt charts below
+\input{img/diagrams/ch02_gantt_palette}
+
+\begin{figure}[htbp]
+  \centering
+  \input{img/diagrams/ch02_fig01_gantt_overview}
+  % Plain \ifthesisenglish around the whole \caption (see the table above).
+  \ifthesisenglish %chktex 1
+    \caption{Gantt chart of the initial planning: kick-off on 11 January 2027 and three sprints (7 weeks)}
+  \else
+    \caption{Diagrama de Gantt de la planificación inicial: reunión inicial el 11 de enero de 2027 y tres sprints (7 semanas)}
+  \fi%
+  \label{fig:gantt}
+\end{figure}
+
+\bilingual{%
+  La Figura~\ref{fig:gantt} muestra la vista general; las
+  Figuras~\ref{fig:gantt-sprint1} a~\ref{fig:gantt-sprint3} detallan, día a
+  día, las fases de cada sprint (datos de ejemplo inventados).
+}{%
+  Figure~\ref{fig:gantt} gives the general view; Figures~\ref{fig:gantt-sprint1}
+  to~\ref{fig:gantt-sprint3} break each sprint down into its phases, day by
+  day (made-up example data).
+}
+
+% The day-by-day chart macro, shared by every img/diagrams/ch02_figNN_gantt_sprintN.tex
+\input{img/diagrams/ch02_sprint_gantt_macro}
+
+\begin{figure}[htbp]
+  \centering
+  \input{img/diagrams/ch02_fig02_gantt_sprint1}
+  \ifthesisenglish %chktex 1
+    \caption{Detailed planning of Sprint 1: requirements analysis (30\,h)}
+  \else
+    \caption{Planificación detallada del Sprint 1: análisis de requisitos (30\,h)}
+  \fi%
+  \label{fig:gantt-sprint1}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \input{img/diagrams/ch02_fig03_gantt_sprint2}
+  \ifthesisenglish %chktex 1
+    \caption{Detailed planning of Sprint 2: architecture design (35\,h)}
+  \else
+    \caption{Planificación detallada del Sprint 2: diseño de la arquitectura (35\,h)}
+  \fi%
+  \label{fig:gantt-sprint2}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \input{img/diagrams/ch02_fig04_gantt_sprint3}
+  \ifthesisenglish %chktex 1
+    \caption{Detailed planning of Sprint 3: core implementation (40\,h)}
+  \else
+    \caption{Planificación detallada del Sprint 3: implementación del núcleo (40\,h)}
+  \fi%
+  \label{fig:gantt-sprint3}
+\end{figure}
+
 \subsection{\bilingual{Riesgos}{Risks}}
 
 \bilingual{%

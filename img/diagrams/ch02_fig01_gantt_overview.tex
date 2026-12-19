@@ -1,0 +1,19 @@
+% Gantt chart of the initial planning (example data -- replace with your own).
+% 7 weeks: Sprint 1 (2 w), Sprint 2 (2 w), Sprint 3 (3 w).
+% Needs ch02_gantt_palette (sprint colours). Included from chapters/ch02_planning_and_management.tex via \input.
+\begin{tikzpicture}[x=0.9cm, y=-0.62cm, font=\footnotesize]
+  \foreach \w in {1,...,7} {
+    \node[gray] at (\w-0.5,-0.7) {\w};
+    \draw[gray!25] (\w,-0.2) -- (\w,4.6);
+  }
+  \draw[gray!25] (0,-0.2) -- (0,4.6);
+  \node[anchor=east] at (-0.2,-0.7) {\bilingual{Semana}{Week}};
+  \foreach \s/\ws/\we in {1/0/2, 2/2/4, 3/4/7} {
+    \node[anchor=east] at (-0.2,\s) {Sprint \s};
+    \fill[sprint\s, rounded corners=3pt] (\ws,\s-0.32) rectangle (\we,\s+0.32);
+    \pgfmathtruncatemacro{\wk}{\we-\ws}
+    \node[black, font=\footnotesize\bfseries] at ({(\ws+\we)/2},\s) {\wk\,\bilingual{sem.}{wk}};
+  }
+  \node[anchor=east] at (-0.2,4) {\bilingual{Reunión inicial (11 ene)}{Kick-off meeting (11 Jan)}};
+  \fill[black!70] (0,3.65) -- (0.2,4) -- (0,4.35) -- (-0.2,4) -- cycle;
+\end{tikzpicture}

@@ -1,0 +1,37 @@
+% \sprintgantt{<colour>}{<days>}{<week-start labels>}{<\tasklist>}
+% Detailed Gantt chart of a single sprint, drawn day by day.
+%   <colour>             sprint colour (sprintN from ch02_gantt_palette.tex)
+%   <days>               sprint length in days (14 for a 2-week sprint)
+%   <week-start labels>  comma list of the date each week starts on
+%   <\tasklist>          a MACRO holding a comma list of
+%                        name/first day/last day/hours
+%                        (days counted from 1, both inclusive)
+% Used by img/diagrams/ch02_figNN_gantt_sprintN.tex.
+\def\sprintgantt#1#2#3#4{%
+  \xdef\ntasks{0}%
+  \foreach \t/\a/\b/\h [count=\r] in #4 {\xdef\ntasks{\r}}%
+  \begin{tikzpicture}[x=0.36cm, y=-0.62cm, font=\footnotesize]
+    % Header band behind the day numbers and week dates
+    \fill[#1!15, rounded corners=2pt] (0,-1.5) rectangle (#2,0.45);
+    % Day grid and day numbers
+    \foreach \d in {1,...,#2} {
+      \draw[gray!20] (\d,0.45) -- (\d,\ntasks+0.6);
+      \node[gray, font=\scriptsize] at (\d-0.5,0) {\d};
+    }
+    \draw[gray!20] (0,0.45) -- (0,\ntasks+0.6);
+    \draw[gray!20] (#2,0.45) -- (#2,\ntasks+0.6);
+    \node[anchor=east] at (-0.2,0) {\bilingual{Día}{Day}};
+    % Week separators labelled with the date each week starts on
+    \foreach \lbl [count=\w from 0] in {#3} {
+      \draw[#1!70!black, thick] (7*\w,-1.5) -- (7*\w,\ntasks+0.6);
+      \node[anchor=west, font=\footnotesize\bfseries] at (7*\w,-0.95) {\lbl};
+    }
+    % One row per task: rounded bar (each task a little lighter), hours to its right
+    \foreach \t/\a/\b/\h [count=\r] in #4 {
+      \pgfmathtruncatemacro{\tint}{100-12*(\r-1)}
+      \node[anchor=east] at (-0.2,\r) {\t};
+      \fill[#1!\tint!white, rounded corners=3pt] (\a-1,\r-0.32) rectangle (\b,\r+0.32);
+      \node[anchor=west] at (\b+0.15,\r) {\h\,h};
+    }
+  \end{tikzpicture}%
+}
