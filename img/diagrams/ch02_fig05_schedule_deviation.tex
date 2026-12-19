@@ -1,0 +1,54 @@
+% Schedule deviation per sprint: planned hours vs. hours actually spent by the
+% end of the sprint, with the deviation written under each sprint. The totals
+% are computed from the data.
+% EXAMPLE DATA -- edit \deviationdata: sprint/planned h/actual h.
+% Needs ch02_gantt_palette (fishualize colours). Included from
+% chapters/ch02_planning_and_management.tex via \input.
+\def\deviationdata{1/30/32, 2/35/33, 3/40/46}
+\def\deviationmax{50}  % top of the y axis (multiple of 10)
+% Signed integer in the text font (+6 / \textminus2 / 0), not in math mode.
+\def\signednum#1{\ifnum#1>0 +#1\else\ifnum#1<0 \textminus\number\numexpr0-(#1)\relax\else 0\fi\fi}
+\begin{tikzpicture}[x=2.2cm, y=0.09cm, font=\footnotesize]
+  % Totals
+  \xdef\totplanned{0}\xdef\totactual{0}\xdef\nsprints{0}
+  \foreach \s/\p/\a in \deviationdata {
+    \pgfmathsetmacro{\tp}{\totplanned+\p}\xdef\totplanned{\tp}
+    \pgfmathsetmacro{\ta}{\totactual+\a}\xdef\totactual{\ta}
+    \xdef\nsprints{\s}
+  }
+  % Grid and y axis
+  \foreach \y in {0,10,...,\deviationmax} {
+    \draw[gray!25] (0.5,\y) -- (\nsprints+0.5,\y);
+    \node[anchor=east, gray] at (0.5,\y) {\y};
+  }
+  \node[anchor=south, gray] at (0.5,\deviationmax+2) {h};
+  \draw[gray!60] (0.5,0) -- (\nsprints+0.5,0);
+  % Bars (planned = fish1, actual = fish4), value on top, deviation below
+  \foreach \s/\p/\a in \deviationdata {
+    \fill[fish1] (\s-0.33,0) rectangle (\s-0.01,\p);
+    \fill[fish4] (\s+0.01,0) rectangle (\s+0.33,\a);
+    \node[anchor=south] at (\s-0.17,\p) {\p};
+    \node[anchor=south] at (\s+0.17,\a) {\a};
+    \pgfmathtruncatemacro{\dh}{\a-\p}
+    \pgfmathtruncatemacro{\dpct}{round(100*(\a-\p)/\p)}
+    \node[anchor=north, align=center] at (\s,-2)
+      {\textbf{Sprint \s}\\ \signednum{\dh}\,h
+       (\signednum{\dpct}\,\%)};
+  }
+  % Overall deviation
+  \pgfmathtruncatemacro{\totplannedint}{\totplanned}
+  \pgfmathtruncatemacro{\totactualint}{\totactual}
+  \pgfmathtruncatemacro{\totdh}{\totactual-\totplanned}
+  \pgfmathtruncatemacro{\totdpct}{round(100*(\totactual-\totplanned)/\totplanned)}
+  \node[anchor=south west, black!70] at (0.5,\deviationmax+8)
+    {\bilingual{Total planificado}{Total planned} \totplannedint\,h
+     \textbar\ \bilingual{Real}{Actual} \totactualint\,h
+     \textbar\ \bilingual{Desviación}{Deviation}
+     \signednum{\totdh}\,h
+     (\signednum{\totdpct}\,\%)};
+  % Legend
+  \fill[fish1] (0.5,-29) rectangle (0.6,-25);
+  \node[anchor=west] at (0.62,-27) {\bilingual{Planificado}{Planned}};
+  \fill[fish4] (1.6,-29) rectangle (1.7,-25);
+  \node[anchor=west] at (1.72,-27) {\bilingual{Real (al cierre del sprint)}{Actual (at sprint close)}};
+\end{tikzpicture}
