@@ -73,7 +73,7 @@ que el PDF local y el de CI coinciden. No instalas LaTeX.
 1. Instala [Docker](https://docs.docker.com/get-docker/) y [VSCode](https://code.visualstudio.com/) con la extensión
    [Dev Containers](https://marketplace.visualstudio.com/items?itemName=ms-vscode-remote.remote-containers).
 2. Abre la carpeta y pulsa **Reopen in Container** (la primera vez descarga ~5 GB).
-3. Abre `main.tex` y pulsa ▶ *Build LaTeX project* (`Ctrl+Alt+B`). Ya está
+3. Abre `main.tex`: se compila solo cada vez que guardas (`Ctrl+S`); también puedes pulsar ▶ (`Ctrl+Alt+B`). Ya está
    configurada la receta `xelatex ➜ biber ➜ xelatex ➜ xelatex`.
 
 Sin VSCode: `docker run --rm -v "$PWD":/work -w /work texlive/texlive:latest-full bash -c "xelatex main.tex && biber main && xelatex main.tex && xelatex main.tex"`

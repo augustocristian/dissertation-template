@@ -26,7 +26,7 @@
           }
         ],
         "latex-workshop.latex.recipe.default": "first",
-        "latex-workshop.latex.autoBuild.run": "never",
+        "latex-workshop.latex.autoBuild.run": "onSave",
         "latex-workshop.latex.clean.fileExtensions": [
           "*.aux", "*.bbl", "*.bcf", "*.blg", "*.fdb_latexmk", "*.fls",
           "*.lof", "*.log", "*.lol", "*.lot", "*.out", "*.run.xml",
