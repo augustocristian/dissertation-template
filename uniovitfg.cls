@@ -593,7 +593,7 @@
 %% chapter to describe one risk, WBS work package, stakeholder, etc. --
 %% a teal title bar followed by field/value rows. Sheets are meant to
 %% live in their own files under sheets/ and be pulled in with \input,
-%% see sheets/ch02_risk_sheet_example.tex.
+%% see sheets/ch03_risk_sheet_example.tex.
 %% ---------------------------------------------------------------------------
 \newenvironment{sheet}[1]{%
   \begingroup

@@ -113,33 +113,42 @@ and make the PDF available. No lint job, no log artifacts.
 | `extracommands.sty` | Optional: `\step{n}` and draft-review markers (`\TODO`, `\augusto`, `\tutortwo`, `\student`). |
 | `declaration.tex`, `acknowledgements.tex` | Authorship statement / acknowledgements (header, no footer). |
 | `abstract.tex` | Resumen/Abstract page. **`\startmainmatter` here resets the page counter to 1**, matching the Word template. |
-| `chapters/ch0X_*.tex` | The 9 body chapters (below). `ch01` also demos the `\TODO`/`\augusto`/`\student` markers. |
-| `sheets/ch02_risk_sheet_example.tex` | Example `sheet` ("ficha" fact-card). |
+| `chapters/ch0X_*.tex` | The 10 body chapters (below). `ch01` also demos the `\TODO`/`\augusto`/`\student` markers. |
+| `sheets/ch03_risk_sheet_example.tex` | Example `sheet` ("ficha" fact-card). |
 | `snippets/Average.java` | Example code file included via `\lstinputlisting`. |
-| `img/diagrams/` | TikZ figures, one per file, `\input` inside the chapter's `figure` env. Named `chXX_figYY_name.tex` (YY = figure number within the chapter). Shared helpers drop `figYY`: `ch02_gantt_palette.tex` (fishualize `fish1`–`fish5` + one `sprintN` colour per sprint) and `ch02_sprint_gantt_macro.tex` (`\sprintgantt`, day-by-day chart), each `\input` once in the chapter before the figures. `ch02` demos one overview Gantt (3 sprints) + one detailed Gantt per sprint with made-up phases; `ch02_fig05_schedule_deviation.tex` is a planned-vs-actual hours bar chart (deviation per sprint and total, computed from `\deviationdata`) and `ch02_fig06_burndown.tex` is the project burndown (remaining hours per week vs. ideal line, from `\burndownactual`), both in the monitoring-plan subsection; labels use `\bilingual`, captions the plain `\ifthesisenglish` pattern. In the `\sprintgantt` week-label list each date must be its own `\bilingual{..}{..}` item (a comma inside one makes a single label). |
-| `sheets/ch02_budget_*.tex` | Budget skeleton (example data, `tabularx` full-width tables): `ch02_budget_macros` (`\budgetrow`, `\budgetlabour`, `\budgettotal`…; money via `\fpeval`, so totals are computed, never typed; `\budgetreset` lives inside a header cell because `\rowcolor`/`\multicolumn` must be first in their row and `tabularx` typesets the body twice), `ch02_budget_initial` (4 packages + summary with 12 % overheads, 6 % profit, 21 % VAT) and `ch02_budget_final` (initial vs. final summary + a narrative of the deviation, numbers inserted from the same macros). |
+| `img/diagrams/` | TikZ figures, one per file, `\input` inside the chapter's `figure` env. Named `chXX_figYY_name.tex` (YY = figure number within the chapter). Shared helpers drop `figYY`: `ch03_gantt_palette.tex` (fishualize `fish1`–`fish5` + one `sprintN` colour per sprint) and `ch03_sprint_gantt_macro.tex` (`\sprintgantt`, day-by-day chart), each `\input` once in the chapter before the figures. `ch03` demos one overview Gantt (3 sprints) + one detailed Gantt per sprint with made-up phases; `ch03_fig05_schedule_deviation.tex` is a planned-vs-actual hours bar chart (deviation per sprint and total, computed from `\deviationdata`) and `ch03_fig06_burndown.tex` is the project burndown (remaining hours per week vs. ideal line, from `\burndownactual`), both in the monitoring-plan subsection; labels use `\bilingual`, captions the plain `\ifthesisenglish` pattern. In the `\sprintgantt` week-label list each date must be its own `\bilingual{..}{..}` item (a comma inside one makes a single label). |
+| `sheets/ch03_budget_*.tex` | Budget skeleton (example data, `tabularx` full-width tables): `ch03_budget_macros` (`\budgetrow`, `\budgetlabour`, `\budgettotal`…; money via `\fpeval`, so totals are computed, never typed; `\budgetreset` lives inside a header cell because `\rowcolor`/`\multicolumn` must be first in their row and `tabularx` typesets the body twice), `ch03_budget_initial` (4 packages + summary with 12 % overheads, 6 % profit, 21 % VAT) and `ch03_budget_final` (initial vs. final summary + a narrative of the deviation, numbers inserted from the same macros). |
 | `bibliography.bib` | 5 example references, all cited (biber lists only cited entries). |
 | `img/logos/` | Vector PDF logos: `logouniovi.pdf` (round seal, page header), `logouniovi-header.pdf` (despite the name: the FULL shield + wordmark, used on the cover), `logoepigijon.pdf` (header right by default), `logoeii.pdf` (used by `\schoolpreset{eii}`/`\degreepreset{software}` — exact name, no hyphen), `company_logo_placeholder.png` (replace for internship theses). |
 | `.devcontainer/` | `devcontainer.json`: default build environment (see Build). |
 | `.github/` | `workflows/build-thesis.yml`, `scripts/pdf-name.sh`, `dependabot.yml`. |
 | `.gitignore` | Ignores LaTeX build artifacts and every `*.pdf` except under `img/`. |
 
-### Chapter structure (the "clean" 9 chapters)
+### Chapter structure (the "clean" 10 chapters)
 
 The original `.docx` TOC had a coherent chapters 1–9 outline plus a
 second, overlapping outline from "Capítulo 10" on (broken
 `¡Error! Marcador no definido.` cross-references) — leftover content from a
-different template version. **Only chapters 1–9 were ported, intentionally.**
+different template version. **Only the clean outline was ported, intentionally**
+(chapter 2, Introducción, was added afterwards, right after chapter 1).
 
 1. Descripción general del trabajo (Resumen/Palabras clave/Abstract/Keywords)
-2. Planificación y Gestión (demo table + risk sheet)
-3. Requisitos de usuario (`RQ n)` list demo)
-4. Requisitos del Sistema
-5. Diseño (demo figure)
-6. Implementación (inline Python + `\lstinputlisting`'d Java demos)
-7. Manuales
-8. Conclusiones y Trabajo Futuro
-9. Apéndices (includes `\printbibliography`)
+2. Introducción (Introducción/Contexto — **headings only, left empty on
+   purpose**; the author fills them in. The scope lives in chapter 4,
+   "Alcance del sistema", so it is deliberately not repeated here)
+3. Planificación y Gestión (Gantts, deviation bar chart, burndown, budget, risk sheet)
+4. Requisitos de usuario (`RQ n)` list demo)
+5. Requisitos del Sistema (story map + user stories note)
+6. Diseño (demo figure)
+7. Implementación (inline Python + `\lstinputlisting`'d Java demos)
+8. Manuales
+9. Conclusiones y Trabajo Futuro
+10. Apéndices (includes `\printbibliography`)
+
+Inserting a chapter shifts every later `chXX` (files in `chapters/`,
+`img/diagrams/`, `sheets/`, and the `fig:`/`tab:`/`lst:` labels); do it with
+one regex pass over the repo (`ch0([2-9])` → next number, highest first for the
+file moves) and grep for stragglers.
 
 New chapters: follow the numbering and use plain `\chapter`/`\section` —
 the class styles them.
@@ -153,7 +162,7 @@ the class styles them.
   scratch, then breaks). Wrap the whole `\caption{...}` in a plain
   `\ifthesisenglish ... \else ... \fi`, or (for `lstlisting`'s `caption=`)
   resolve to a `\def`'d macro first. Copy the pattern from
-  `ch02`/`ch05`/`ch06` for any new float.
+  `ch03`/`ch06`/`ch07` for any new float.
 - **Don't test a macro *parameter* holding another macro's NAME with
   `\ifdefempty`/`\ifblank`** (etoolbox) — they only work on a literal
   macro name in the source. `\tutorlogocell`'s argument arrives as a macro
@@ -297,14 +306,14 @@ figure's number within that chapter, in order of appearance):
 
 | What | Pattern | Example |
 |---|---|---|
-| Figure file | `img/diagrams/chXX_figYY_<name>.tex` | `ch02_fig06_burndown.tex` |
-| Helper shared by several figures/tables of a chapter (palette, macros) | `chXX_<name>.tex` (no `figYY`) | `ch02_gantt_palette.tex`, `sheets/ch02_budget_macros.tex` |
-| Table / sheet file | `sheets/chXX_<name>.tex` | `sheets/ch02_budget_initial.tex`, `sheets/ch02_risk_sheet_example.tex` |
-| Label | `fig:chXX-<name>`, `tab:chXX-<name>`, `lst:chXX-<name>` | `fig:ch04-storymap`, `tab:ch02-budget-pkg1`, `lst:ch06-example-java` |
+| Figure file | `img/diagrams/chXX_figYY_<name>.tex` | `ch03_fig06_burndown.tex` |
+| Helper shared by several figures/tables of a chapter (palette, macros) | `chXX_<name>.tex` (no `figYY`) | `ch03_gantt_palette.tex`, `sheets/ch03_budget_macros.tex` |
+| Table / sheet file | `sheets/chXX_<name>.tex` | `sheets/ch03_budget_initial.tex`, `sheets/ch03_risk_sheet_example.tex` |
+| Label | `fig:chXX-<name>`, `tab:chXX-<name>`, `lst:chXX-<name>` | `fig:ch05-storymap`, `tab:ch03-budget-pkg1`, `lst:ch07-example-java` |
 
 `<name>` is lower-case; words are separated by `_` in file names and `-` in
-labels, and the label's `<name>` matches the file's (`ch02_fig01_gantt_overview.tex`
-→ `fig:ch02-gantt-overview`). Inserting a figure in the middle means renumbering the
+labels, and the label's `<name>` matches the file's (`ch03_fig01_gantt_overview.tex`
+→ `fig:ch03-gantt-overview`). Inserting a figure in the middle means renumbering the
 later `figYY` files. When you rename a file or label, grep for the old name in
 `chapters/`, `sheets/`, `README.md` and this file.
 
@@ -334,8 +343,8 @@ below, pick another fishualize palette; do not make up colors.
 | `Prionace_glauca` | `#003c74` `#024F70` `#06A2BC` `#00D0F3` `#A0F5F7` | Sequential single-hue blue/teal (heatmaps, stacked magnitude) |
 | `Coryphaena_hippurus` | `#003c74` `#4a88f8` `#02b6a3` `#9dce03` `#f1e700` | Cool-to-yellow categories; line charts |
 | `Etheostoma_spectabile` | `#cc3d24` `#f3c558` `#6dae90` `#30b4cc` `#004f7a` | Warm/cool contrast (planned vs. actual, pros vs. cons) |
-| `Stegastes_variabilis` | `#4F22F2` `#173761` `#F8BB19` `#CAAF01` `#4A57AA` | Currently used by the `ch02` Gantts/bar chart; dark violet/navy + yellow (white text on the dark bars) |
-| `Bodianus_pulchellus` | `#de0502` `#d44d78` `#c190b2` `#78bbdc` `#fdf50a` | Used by `ch02` planned-vs-actual charts (deviation bars, burndown): planned = `#78bbdc`, actual = `#de0502` (red) |
+| `Stegastes_variabilis` | `#4F22F2` `#173761` `#F8BB19` `#CAAF01` `#4A57AA` | Currently used by the `ch03` Gantts/bar chart; dark violet/navy + yellow (white text on the dark bars) |
+| `Bodianus_pulchellus` | `#de0502` `#d44d78` `#c190b2` `#78bbdc` `#fdf50a` | Used by `ch03` planned-vs-actual charts (deviation bars, burndown): planned = `#78bbdc`, actual = `#de0502` (red) |
 | `Zebrasoma_velifer` | `#283f99` `#cfc9c8` `#f1eb58` `#aa812d` `#442316` | Sober look; neutral grey as "done/inactive" |
 
   Add each new palette here, verbatim from the CSV, when you start using it.

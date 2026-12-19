@@ -49,10 +49,10 @@ IEEE y PDF automático.
 | Comentarios de revisión | `\usepackage[showcomments,showtodos]{extracommands}` | Antes de entregar, quita las opciones |
 
 3. **Tus textos**: `declaration.tex`, `acknowledgements.tex`, `abstract.tex`,
-   `chapters/ch01…ch09_*.tex` y `bibliography.bib`. Mantén los
+   `chapters/ch01…ch10_*.tex` y `bibliography.bib`. Mantén los
    `\chapter`/`\section`.
 4. **Limpia el ejemplo**: marcadores `\TODO`/`\augusto`/`\student` del
-   capítulo 1, `sheets/ch02_risk_sheet_example.tex`, `snippets/Average.java`, tabla y
+   capítulo 1, `sheets/ch03_risk_sheet_example.tex`, `snippets/Average.java`, tabla y
    figura de ejemplo, y `img/logos/company_logo_placeholder.png` (sustitúyelo o bórralo).
 
 ---
@@ -158,14 +158,15 @@ Prueba local: `bash .github/scripts/pdf-name.sh`.
 ├── 📋 abstract.tex                       ← Resumen (portadilla, reinicia la página en 1)
 ├── 📚 chapters/
 │   ├── 📖 ch01_general_description.tex
-│   ├── 📖 ch02_planning_and_management.tex
-│   ├── 📖 ch03_user_requirements.tex
-│   ├── 📖 ch04_system_requirements.tex
-│   ├── 📖 ch05_design.tex
-│   ├── 📖 ch06_implementation.tex
-│   ├── 📖 ch07_manuals.tex
-│   ├── 📖 ch08_conclusions.tex
-│   └── 📖 ch09_appendices.tex
+│   ├── 📖 ch02_introduction.tex
+│   ├── 📖 ch03_planning_and_management.tex
+│   ├── 📖 ch04_user_requirements.tex
+│   ├── 📖 ch05_system_requirements.tex
+│   ├── 📖 ch06_design.tex
+│   ├── 📖 ch07_implementation.tex
+│   ├── 📖 ch08_manuals.tex
+│   ├── 📖 ch09_conclusions.tex
+│   └── 📖 ch10_appendices.tex
 ├── 🗂️ sheets/
 │   └── 📇 risk_sheet_example.tex         ← ejemplo de "ficha"
 ├── 💻 snippets/
@@ -187,10 +188,10 @@ Prueba local: `bash .github/scripts/pdf-name.sh`.
 
 | Qué | Patrón | Ejemplo |
 |---|---|---|
-| Fichero de figura | `img/diagrams/chXX_figYY_<nombre>.tex` | `ch02_fig06_burndown.tex` |
-| Auxiliar compartido (paleta, macros) | `chXX_<nombre>.tex` | `ch02_gantt_palette.tex` |
-| Tabla / ficha | `sheets/chXX_<nombre>.tex` | `sheets/ch02_budget_initial.tex` |
-| Etiqueta | `fig:chXX-<nombre>`, `tab:…`, `lst:…` | `fig:ch04-storymap` |
+| Fichero de figura | `img/diagrams/chXX_figYY_<nombre>.tex` | `ch03_fig06_burndown.tex` |
+| Auxiliar compartido (paleta, macros) | `chXX_<nombre>.tex` | `ch03_gantt_palette.tex` |
+| Tabla / ficha | `sheets/chXX_<nombre>.tex` | `sheets/ch03_budget_initial.tex` |
+| Etiqueta | `fig:chXX-<nombre>`, `tab:…`, `lst:…` | `fig:ch05-storymap` |
 
 ## Personalización
 
@@ -248,7 +249,7 @@ en un círculo (pasos de un manual).
 \end{sheet}
 ```
 
-Ejemplo: `sheets/ch02_risk_sheet_example.tex`.
+Ejemplo: `sheets/ch03_risk_sheet_example.tex`.
 
 ### Código en fichero aparte
 
@@ -259,7 +260,7 @@ Ejemplo: `sheets/ch02_risk_sheet_example.tex`.
 ### Bibliografía (IEEE)
 
 Añade entradas a `bibliography.bib` y cita con `\cite{clave}`. El listado se
-genera con `\printbibliography` (ya en `ch09`). Tras cambiar citas, ejecuta `biber main`.
+genera con `\printbibliography` (ya en `ch10`). Tras cambiar citas, ejecuta `biber main`.
 
 ### Tablas
 

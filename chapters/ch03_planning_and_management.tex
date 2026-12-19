@@ -44,7 +44,7 @@
   \else
     \caption{Planificación inicial: Sprints}
   \fi%
-  \label{tab:ch02-initial-planning}
+  \label{tab:ch03-initial-planning}
   \begin{tabular}{@{}lll@{}}
     \toprule
     \tableheaderfont \bilingual{Sprint}{Sprint} & \bilingual{Duración}{Duration} & \bilingual{Objetivo principal}{Main goal} \\ %chktex 1
@@ -57,64 +57,64 @@
 \end{table}
 
 % fishualize colours (one per sprint) shared by the three Gantt charts below
-\input{img/diagrams/ch02_gantt_palette}
+\input{img/diagrams/ch03_gantt_palette}
 
 \begin{figure}[htbp]
   \centering
-  \input{img/diagrams/ch02_fig01_gantt_overview}
+  \input{img/diagrams/ch03_fig01_gantt_overview}
   % Plain \ifthesisenglish around the whole \caption (see the table above).
   \ifthesisenglish %chktex 1
     \caption{Gantt chart of the initial planning: kick-off on 11 January 2027 and three sprints (7 weeks)}
   \else
     \caption{Diagrama de Gantt de la planificación inicial: reunión inicial el 11 de enero de 2027 y tres sprints (7 semanas)}
   \fi%
-  \label{fig:ch02-gantt-overview}
+  \label{fig:ch03-gantt-overview}
 \end{figure}
 
 \bilingual{%
-  La Figura~\ref{fig:ch02-gantt-overview} muestra la vista general; las
-  Figuras~\ref{fig:ch02-gantt-sprint1} a~\ref{fig:ch02-gantt-sprint3} detallan, día a
+  La Figura~\ref{fig:ch03-gantt-overview} muestra la vista general; las
+  Figuras~\ref{fig:ch03-gantt-sprint1} a~\ref{fig:ch03-gantt-sprint3} detallan, día a
   día, las fases de cada sprint (datos de ejemplo inventados).
 }{%
-  Figure~\ref{fig:ch02-gantt-overview} gives the general view; Figures~\ref{fig:ch02-gantt-sprint1}
-  to~\ref{fig:ch02-gantt-sprint3} break each sprint down into its phases, day by
+  Figure~\ref{fig:ch03-gantt-overview} gives the general view; Figures~\ref{fig:ch03-gantt-sprint1}
+  to~\ref{fig:ch03-gantt-sprint3} break each sprint down into its phases, day by
   day (made-up example data).
 }
 
-% The day-by-day chart macro, shared by every img/diagrams/ch02_figNN_gantt_sprintN.tex
-\input{img/diagrams/ch02_sprint_gantt_macro}
+% The day-by-day chart macro, shared by every img/diagrams/ch03_figNN_gantt_sprintN.tex
+\input{img/diagrams/ch03_sprint_gantt_macro}
 
 \begin{figure}[htbp]
   \centering
-  \input{img/diagrams/ch02_fig02_gantt_sprint1}
+  \input{img/diagrams/ch03_fig02_gantt_sprint1}
   \ifthesisenglish %chktex 1
     \caption{Detailed planning of Sprint 1: requirements analysis (30\,h)}
   \else
     \caption{Planificación detallada del Sprint 1: análisis de requisitos (30\,h)}
   \fi%
-  \label{fig:ch02-gantt-sprint1}
+  \label{fig:ch03-gantt-sprint1}
 \end{figure}
 
 \begin{figure}[htbp]
   \centering
-  \input{img/diagrams/ch02_fig03_gantt_sprint2}
+  \input{img/diagrams/ch03_fig03_gantt_sprint2}
   \ifthesisenglish %chktex 1
     \caption{Detailed planning of Sprint 2: architecture design (35\,h)}
   \else
     \caption{Planificación detallada del Sprint 2: diseño de la arquitectura (35\,h)}
   \fi%
-  \label{fig:ch02-gantt-sprint2}
+  \label{fig:ch03-gantt-sprint2}
 \end{figure}
 
 \begin{figure}[htbp]
   \centering
-  \input{img/diagrams/ch02_fig04_gantt_sprint3}
+  \input{img/diagrams/ch03_fig04_gantt_sprint3}
   \ifthesisenglish %chktex 1
     \caption{Detailed planning of Sprint 3: core implementation (40\,h)}
   \else
     \caption{Planificación detallada del Sprint 3: implementación del núcleo (40\,h)}
   \fi%
-  \label{fig:ch02-gantt-sprint3}
+  \label{fig:ch03-gantt-sprint3}
 \end{figure}
 
 \subsection{\bilingual{Riesgos}{Risks}}
@@ -122,36 +122,36 @@
 \bilingual{%
   Identificación y análisis inicial de riesgos del proyecto. Cada riesgo
   se documenta en su propia ficha, como en el ejemplo siguiente (ver
-  \texttt{sheets/ch02\_risk\_sheet\_example.tex}):
+  \texttt{sheets/ch03\_risk\_sheet\_example.tex}):
 }{%
   Identification and initial analysis of project risks. Each risk is
   documented in its own sheet, as in the example below (see
-  \texttt{sheets/ch02\_risk\_sheet\_example.tex}):
+  \texttt{sheets/ch03\_risk\_sheet\_example.tex}):
 }
 
-\input{sheets/ch02_risk_sheet_example}
+\input{sheets/ch03_risk_sheet_example}
 
 \subsection{\bilingual{Presupuesto inicial}{Initial Budget}}
 
 \bilingual{%
   Estimación inicial de costes (personal, hardware, software, otros),
-  desglosada en cuatro paquetes (Tablas~\ref{tab:ch02-budget-pkg1} a~\ref{tab:ch02-budget-pkg4})
-  y resumida en la Tabla~\ref{tab:ch02-budget-total}. Cada paquete detalla sus
+  desglosada en cuatro paquetes (Tablas~\ref{tab:ch03-budget-pkg1} a~\ref{tab:ch03-budget-pkg4})
+  y resumida en la Tabla~\ref{tab:ch03-budget-total}. Cada paquete detalla sus
   partidas (unidad, cantidad, precio y total) y las horas de mano de obra por
   rol; los totales se calculan automáticamente (ver
-  \texttt{sheets/ch02\_budget\_initial.tex}; datos de ejemplo inventados).
+  \texttt{sheets/ch03\_budget\_initial.tex}; datos de ejemplo inventados).
 }{%
   Initial cost estimate (staff, hardware, software, other), broken down into
-  four packages (Tables~\ref{tab:ch02-budget-pkg1} to~\ref{tab:ch02-budget-pkg4}) and
-  summarised in Table~\ref{tab:ch02-budget-total}. Each package lists its items
+  four packages (Tables~\ref{tab:ch03-budget-pkg1} to~\ref{tab:ch03-budget-pkg4}) and
+  summarised in Table~\ref{tab:ch03-budget-total}. Each package lists its items
   (unit, quantity, price and total) and the labour hours per role; totals are
-  computed automatically (see \texttt{sheets/ch02\_budget\_initial.tex}; made-up
+  computed automatically (see \texttt{sheets/ch03\_budget\_initial.tex}; made-up
   example data).
 }
 
 % Budget helpers (\budgetrow, \budgettotal, ...) and the example budget
-\input{sheets/ch02_budget_macros}
-\input{sheets/ch02_budget_initial}
+\input{sheets/ch03_budget_macros}
+\input{sheets/ch03_budget_initial}
 
 \section{\bilingual{Ejecución del Proyecto}{Project Execution}}
 
@@ -167,33 +167,33 @@
 
 \bilingual{%
   Al cierre de cada sprint se compara el tiempo dedicado con el
-  planificado. La Figura~\ref{fig:ch02-schedule-deviation} muestra, por sprint y
+  planificado. La Figura~\ref{fig:ch03-schedule-deviation} muestra, por sprint y
   en total, la desviación en horas y en porcentaje (datos de ejemplo
   inventados).
 }{%
   At the close of each sprint the time spent is compared with the planned
-  time. Figure~\ref{fig:ch02-schedule-deviation} shows, per sprint and in total,
+  time. Figure~\ref{fig:ch03-schedule-deviation} shows, per sprint and in total,
   the deviation in hours and in percent (made-up example data).
 }
 
 \begin{figure}[htbp]
   \centering
-  \input{img/diagrams/ch02_fig05_schedule_deviation}
+  \input{img/diagrams/ch03_fig05_schedule_deviation}
   \ifthesisenglish %chktex 1
     \caption{Schedule deviation per sprint: planned vs.\ actual hours}
   \else
     \caption{Desviación temporal por sprint: horas planificadas frente a reales}
   \fi%
-  \label{fig:ch02-schedule-deviation}
+  \label{fig:ch03-schedule-deviation}
 \end{figure}
 
 \bilingual{%
-  Además, el \emph{burndown chart} de la Figura~\ref{fig:ch02-burndown} muestra
+  Además, el \emph{burndown chart} de la Figura~\ref{fig:ch03-burndown} muestra
   el trabajo pendiente al final de cada semana: cuanto más cerca esté la línea
   real de la ideal, mejor se está cumpliendo la planificación (datos de
   ejemplo inventados).
 }{%
-  In addition, the burndown chart in Figure~\ref{fig:ch02-burndown} shows the work
+  In addition, the burndown chart in Figure~\ref{fig:ch03-burndown} shows the work
   remaining at the end of each week: the closer the actual line stays to the
   ideal one, the better the project keeps up with the plan (made-up example
   data).
@@ -224,13 +224,13 @@
 
 \begin{figure}[htbp]
   \centering
-  \input{img/diagrams/ch02_fig06_burndown}
+  \input{img/diagrams/ch03_fig06_burndown}
   \ifthesisenglish %chktex 1
     \caption{Project burndown chart: remaining work per week (hours)}
   \else
     \caption{Burndown chart del proyecto: trabajo pendiente por semana (horas)}
   \fi%
-  \label{fig:ch02-burndown}
+  \label{fig:ch03-burndown}
 \end{figure}
 
 \subsection{\bilingual{Bitácora de incidencias del Proyecto}{Project Issue Log}}
@@ -281,7 +281,7 @@
 }
 
 % Final budget (example data): the initial summary repeated with deviations
-\input{sheets/ch02_budget_final}
+\input{sheets/ch03_budget_final}
 
 \subsection{\bilingual{Informe de lecciones aprendidas}{Lessons Learned Report}}
 

@@ -1,12 +1,12 @@
 % \sprintgantt{<colour>}{<days>}{<week-start labels>}{<\tasklist>}
 % Detailed Gantt chart of a single sprint, drawn day by day.
-%   <colour>             sprint colour (sprintN from ch02_gantt_palette.tex)
+%   <colour>             sprint colour (sprintN from ch03_gantt_palette.tex)
 %   <days>               sprint length in days (14 for a 2-week sprint)
 %   <week-start labels>  comma list of the date each week starts on
 %   <\tasklist>          a MACRO holding a comma list of
 %                        name/first day/last day/hours
 %                        (days counted from 1, both inclusive)
-% Used by img/diagrams/ch02_figNN_gantt_sprintN.tex.
+% Used by img/diagrams/ch03_figNN_gantt_sprintN.tex.
 \def\sprintgantt#1#2#3#4{%
   \xdef\ntasks{0}%
   \foreach \t/\a/\b/\h [count=\r] in #4 {\xdef\ntasks{\r}}%

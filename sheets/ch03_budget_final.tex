@@ -1,10 +1,10 @@
 %% ============================================================================
 %% Final budget: the initial summary repeated next to the final costs, with the
 %% deviation per line (EXAMPLE DATA -- replace the \budgetsetfinal expressions).
-%% Needs sheets/ch02_budget_macros.tex and sheets/ch02_budget_initial.tex
+%% Needs sheets/ch03_budget_macros.tex and sheets/ch03_budget_initial.tex
 %% (it reuses \budgetpkgval{N}, \budgetpem, \budgetgg, \budgetbi, \budgetsub,
 %% \budgetiva and \budgetgrand computed there). Included from
-%% chapters/ch02_planning_and_management.tex with \input.
+%% chapters/ch03_planning_and_management.tex with \input.
 %% ============================================================================
 
 % ---- Final cost of every package (example: initial cost + what changed) -----
@@ -49,13 +49,13 @@
   El presupuesto final asciende a \budgetmoney{\budgetgrandF} (IVA incluido),
   frente a los \budgetmoney{\budgetgrand} previstos inicialmente: una
   desviación de \budgetsigned{\budgetdevabs}
-  (\budgetpercent{\budgetdevpct}). La Tabla~\ref{tab:ch02-budget-final}
+  (\budgetpercent{\budgetdevpct}). La Tabla~\ref{tab:ch03-budget-final}
   repite el resumen del presupuesto inicial junto a los costes finales.
 
   La desviación se concentra en tres paquetes. En \textbf{recursos humanos}
   (\budgetsigned{\fpeval{\budgetfinval{1}-\budgetpkgval{1}}}) se dedicaron 6 horas
   de desarrollo más de las previstas, la misma desviación de +6\,h que muestra
-  la Figura~\ref{fig:ch02-schedule-deviation}, causada por el Sprint~3. En
+  la Figura~\ref{fig:ch03-schedule-deviation}, causada por el Sprint~3. En
   \textbf{software} (\budgetsigned{\fpeval{\budgetfinval{3}-\budgetpkgval{3}}}) fue
   necesario un mes adicional de alojamiento del prototipo, y en \textbf{otros
   gastos} (\budgetsigned{\fpeval{\budgetfinval{4}-\budgetpkgval{4}}}) se
@@ -66,13 +66,13 @@
   The final budget amounts to \budgetmoney{\budgetgrandF} (VAT included),
   against the \budgetmoney{\budgetgrand} initially planned: a deviation of
   \budgetsigned{\budgetdevabs} (\budgetpercent{\budgetdevpct}).
-  Table~\ref{tab:ch02-budget-final} repeats the initial budget summary next
+  Table~\ref{tab:ch03-budget-final} repeats the initial budget summary next
   to the final costs.
 
   The deviation is concentrated in three packages. In \textbf{human resources}
   (\budgetsigned{\fpeval{\budgetfinval{1}-\budgetpkgval{1}}}) 6 more development
   hours than planned were spent, the same +6\,h deviation shown in
-  Figure~\ref{fig:ch02-schedule-deviation}, caused by Sprint~3. In
+  Figure~\ref{fig:ch03-schedule-deviation}, caused by Sprint~3. In
   \textbf{software} (\budgetsigned{\fpeval{\budgetfinval{3}-\budgetpkgval{3}}}) one
   extra month of prototype hosting was needed, and in \textbf{other costs}
   (\budgetsigned{\fpeval{\budgetfinval{4}-\budgetpkgval{4}}}) two more trips to
@@ -89,7 +89,7 @@
   \else
     \caption{Presupuesto final: resumen y desviación respecto al inicial}
   \fi%
-  \label{tab:ch02-budget-final}
+  \label{tab:ch03-budget-final}
   \begin{tabularx}{\textwidth}{@{}Xrrrr@{}}
     \toprule
     \rowcolor{uoTeal}
